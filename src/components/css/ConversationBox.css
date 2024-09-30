@@ -1,0 +1,49 @@
+.conversation-box {
+    flex: 1;
+    display: flex;
+    flex-flow: column-reverse;
+    gap: 10px;
+    width: 80%;
+    margin: 0 auto;
+    padding: 15px
+}
+
+.message {
+    display: flex;
+}
+
+.message.left {
+    justify-content: flex-start;
+}
+
+.message.right {
+    justify-content: flex-end;
+}
+
+.message-box {
+    padding: 10px 15px;
+    border-radius: 10px;
+    max-width: 80%;
+    background-color: var(--orange-color); /* #f1f1f1;*/
+    word-wrap: break-word;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.message.right .message-box {
+    background-color: var(--lighter-primary) ; /*#d1f7d6;*/
+}
+
+.message.left .message-box::before {
+    content: ''; 
+    display: inline-block;
+    width: 20px; 
+    height: 20px;
+    background-image: url('../../assets/news-icon.svg'); 
+    background-size: cover; 
+    background-position: center; 
+    border-radius: 50%; 
+    margin-right: 10px; 
+    vertical-align: middle; /* Align the image with the text */
+  }
+
+

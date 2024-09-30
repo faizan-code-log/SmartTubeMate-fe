@@ -1,0 +1,21 @@
+.app-container {
+  height: 100vh; 
+  background-color: rgba(233,231,218,255); 
+}
+
+.app-layout{
+  display: flex;
+  flex-direction: row;
+  height: 100%; /* Make it take the full viewport height */
+  width: 100%;  
+  background-color: rgb(241,240,229); /*rgba(222,216,196,255); */
+}
+
+:root {
+  --border-primary: rgb(223, 222, 201); /* Your single color */
+  --light-primary: rgb(240,240,229); 
+  --dark-primary: rgb(91, 91, 70); /*rgb(235,234,221);*/
+  --lighter-primary: rgb(232,230,214); /* rgb(235,234,221);*/
+  --orange-color: rgba(217,119,87,255);
+  --font-primary: 'M PLUS 1 Code'
+}

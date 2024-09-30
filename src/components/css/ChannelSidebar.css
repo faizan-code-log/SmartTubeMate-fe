@@ -1,0 +1,35 @@
+.channel-sidebar{
+    /* padding: 10px 0; */
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--lighter-primary); /*rgba(222,216,196,255);*/
+    border-right: 2px solid rgb(208, 200, 172);
+    align-items: center;
+    /* border-radius: 30px; */
+}
+
+/* .channel-sidebar:hover{
+    border-color: #f96d00;
+} */
+
+.add-button-box{
+    background-color: rgb(232,230,214);
+    height: 50px;
+    width: 100%;
+    display: flex;           /* Use Flexbox */
+    flex-direction: column;
+    align-items: center;     /* Align items vertically */
+    /* justify-content: start; */
+    box-sizing: border-box; /* Ensure padding and border are included in the total width */
+    overflow: hidden;
+}
+
+.add-button-box:hover{
+    cursor: pointer;
+    background-color: var(--dark-primary);
+}
+
+.add-button{
+    margin: 7px;
+}

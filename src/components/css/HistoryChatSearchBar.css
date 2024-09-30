@@ -1,0 +1,47 @@
+/* Styles for the search bar container */
+.search-bar-container {
+    margin: 5px 10px 5px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  /* Style for the input field */
+  .search-input {
+    width: 240px;
+    padding: 10px;
+    border: 2px solid rgb(208, 200, 172);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: var(--font-primary);
+    flex-grow: 1;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  /* Style for the search button */
+  /* .search-button {
+    padding: 10px 20px;
+    margin-left: 10px;
+    border: none;
+    background-color: #007BFF;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  } */
+  
+  /* Hover effect for the search button */
+  /* .search-button:hover {
+    background-color: #f96d00;
+  } */
+  
+  /* Focus state for the input field */
+  .search-input:focus , :hover {
+    border-color: var(border-primary);
+    outline: none;
+  }
+  
