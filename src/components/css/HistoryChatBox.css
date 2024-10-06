@@ -29,14 +29,14 @@
     padding: 10px;
     flex-grow: 1;
     font-size: 14px;
-    width: 180;
+    width: 5px;
   }
   
   .bin-image {
     padding: 5px;
     padding-right: 8px;
-    width: 15px; 
-    height: 15px; 
+    width: 25px; 
+    height: 25px; 
     cursor: pointer;
   }
   

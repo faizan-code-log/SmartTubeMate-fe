@@ -1,0 +1,3 @@
+npx tailwindcss -i ./input.css -o ./output.css --watch 
+npm install lucide-react
+npx shadcn@latest add dialog input button 
