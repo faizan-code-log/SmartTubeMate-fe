@@ -10,8 +10,8 @@ const ChannelSidebar = () => {
             <section className="add-button-box">
                 <img src= {add} alt="add" className="add-button"/>
             </section>
-            <YtChannelBox/>
-            <YtChannelBox/>
+            <YtChannelBox loading={true} imgSrc={"https://upload.wikimedia.org/wikipedia/commons/6/66/CNN_International_logo.svg"} chnlName="CNN"/>
+            <YtChannelBox loading={false} imgSrc={"https://upload.wikimedia.org/wikipedia/commons/4/41/BBC_Logo_2021.svg"} chnlName="BBC"/>
             <AccountPicBox/>
         </div>
     );

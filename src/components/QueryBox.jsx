@@ -2,16 +2,18 @@ import React, { useState } from 'react';
 import './css/ChatLayout.css';
 import newsIcon from '../assets/news-icon.svg';
 import submitIcon from '../assets/upload-icon.svg';
+import Header from './Header';
 
-const QueryBox = () => {
+const QueryBox = ({setShowHeader}) => {
     const [query, setQuery] = useState('');
 
     const handleSubmit = (e) => {
         e.preventDefault();
         if (query.trim() !== '') {
-          console.log('User Query:', query);
-          // Call your chatbot API or logic here with the query
-          setQuery(''); // Clear the input after submitting
+        console.log('User Query:', query);
+        setShowHeader(false);
+        // Call your chatbot API or logic here with the query
+        setQuery(''); // Clear the input after submitting
         }
     };
     

@@ -11,24 +11,42 @@
     box-sizing: border-box; /* Ensure padding and border are included in the total width */
     overflow: hidden;
     box-shadow: 0 1px 8px var(--border-primary);
+    z-index: 1;
 }
 
 .yt-channel-box:hover{
-    background-color: var(--dark-primary);
+    background-color: var(--border-primary);
 }
 
 .icon{
+    position: relative;
     width: 40px;
     height: 40px;
     border-radius: 50%;
     border: 2px solid rgb(208, 200, 172);
     background-color: white;
-    margin: 2px;
+    /* margin: 2px; */
+    transition: width 1s ease, height 1s ease; /* Smooth transitions */
+}
+
+/* Expanded state */
+.expanded {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    overflow:visible;
+    z-index: 2;
+}
+
+/* Shrunk state */
+.shrunk {
+    width: 40px;
+    height: 40px;
 }
 
 .channel-name{
     font-family: var(--font-primary);
-    font-size: small;
+    font-size: 10px;
     text-align: center;
 }
 
@@ -52,4 +70,14 @@
     border: 2px solid rgb(208, 200, 172);
     background-color: white;
     margin: 2px;   
+}
+
+.yt-icon-pic{
+    display: inline;
+    margin: 0 auto;
+    /* padding: 1px; */
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+    z-index: -1;
 }

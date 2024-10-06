@@ -12,10 +12,11 @@
 }
 
 :root {
-  --border-primary: rgb(223, 222, 201); /* Your single color */
+  --border-primary: rgb(208, 200, 172); /*rgb(223, 222, 201);  Your single color */
   --light-primary: rgb(240,240,229); 
+  --contrast-primary: rgb(232,230,214);
   --dark-primary: rgb(91, 91, 70); /*rgb(235,234,221);*/
   --lighter-primary: rgb(232,230,214); /* rgb(235,234,221);*/
   --orange-color: rgba(217,119,87,255);
-  --font-primary: 'M PLUS 1 Code'
+  --font-primary: 'News Cycle'; /*'M PLUS 1 Code' */
 }
