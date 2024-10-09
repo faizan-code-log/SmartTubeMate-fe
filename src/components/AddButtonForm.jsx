@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './css/ChannelSidebar.css';
+import ApiManager from '../ApiManager/ApiManager';
 import { Plus } from 'lucide-react'; // Using Lucide icon instead of image
 import {
   Dialog,
@@ -12,25 +13,23 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
 export default function AddButtonForm() {
-  const [formData, setFormData] = useState({
-    field1: ''
-  });
+  const [channelUrl, setchannelUrl] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log('Form submitted:', formData);
-    // Reset form
-    setFormData({ field1: ''});
+    if (!channelUrl || channelUrl.trim() === '') {
+      alert('Channel URL cannot be empty');
+      return;
+    }
+    console.log('Submitted channel URL:', channelUrl);
+    ApiManager.addChannel(channelUrl)
+    setchannelUrl('');
   };
 
-  // const handleChange = (e) => {
-  //   const { name, value } = e.target;
-  //   setFormData(prev => ({
-  //     ...prev,
-  //     [name]: value
-  //   }));
-  // };
+  const handleInputChange = (event) => {
+    setchannelUrl(event.target.value);
+  };
+
 
   return (
     <Dialog>
@@ -48,8 +47,8 @@ export default function AddButtonForm() {
             <Input
               name="URL"
               placeholder="Enter Channel URL"
-              value={formData.field1}
-              onChange={(e) => setFormData(e.target.value)}
+              value={channelUrl}
+              onChange={handleInputChange}
               className="w-full"
             />
           </div>

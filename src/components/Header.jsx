@@ -16,7 +16,6 @@ const Header = ({ isVisible}) => {
   const [opacity, setOpacity] = useState(isVisible ? 1 : 0);
 
   useEffect(() => {
-    console.log("In useEffect");
       if (isVisible) {
           setHeight('50px');
           setOpacity(1);
