@@ -18,7 +18,7 @@
     transition: all 0.3s ease-in-out;
   }
 
-  .history-chat-box:hover{
+  .history-chat-box:hover, .hover-effect{
     /* border-color: #f96d00; */
     background-color: var(--lighter-primary);
     box-shadow: 0 1px 8px var(--dark-primary);
@@ -29,7 +29,7 @@
     padding: 10px;
     flex-grow: 1;
     font-size: 14px;
-    width: 5px;
+    width: 220px;
   }
   
   .bin-image {

@@ -1,59 +1,46 @@
-import React from "react";
+import React, { useEffect } from "react";
 import './css/ConversationBox.css'
+import Message from "./Message";
+import CircularLoader from "./loader";
+import { useSelector } from "react-redux";
 
 const ConversationBox = () => {
+    const currentChatConversation = useSelector((state) => state.currentChatConversation.conversation);
+    const chatLoadStatus = useSelector((state) => state.selectedChatLoadStatus.conversationStatus);
+
+    function updateScroll(){
+        var element = document.getElementById("conversationBox");
+        element.scrollTop = element.scrollHeight;
+    }
+
+    useEffect(()=> {
+        // console.log("In useEffect currentChatConversation")
+        // console.log(currentChatConversation);
+        updateScroll();
+    }, [currentChatConversation]);
+
+    const printConversation = () => {
+        console.log(currentChatConversation);
+    }
+
     return(
-        <div className="conversation-box">
-            <div className="message left">
-                <div className="message-box">Check Media Queries: Ensure that any media queries aren’t altering the layout in a way that causes the overlap.
-                    Inspect the Elements: Use browser developer tools to inspect the header and sidebar elements. Look at their computed styles, positioning, and any margin or padding that might affect the layout.
-                </div>
-            </div>
-            <div className="message right">
-                <div className="message-box">I'm good, thank you!</div>
-            </div>
-            <div className="message left">
-                <div className="message-box">That's great to hear!</div>
-            </div>
-            <div className="message right">
-                <div className="message-box">What about you?</div>
-            </div>
-            <div className="message left">
-                <div className="message-box">That's great to hear!</div>
-            </div>
-            <div className="message right">
-                <div className="message-box">What about you?</div>
-            </div>
-            <div className="message left">
-                <div className="message-box">That's great to hear!</div>
-            </div>
-            <div className="message right">
-                <div className="message-box">What about you?</div>
-            </div>
-            <div className="message left">
-                <div className="message-box">That's great to hear!</div>
-            </div>
-            <div className="message right">
-                <div className="message-box">What about you?</div>
-            </div>
-            <div className="message left">
-                <div className="message-box">That's great to hear!</div>
-            </div>
-            <div className="message right">
-                <div className="message-box">What about you?</div>
-            </div>
-            <div className="message left">
-                <div className="message-box">That's great to hear!</div>
-            </div>
-            <div className="message right">
-                <div className="message-box">What about you?</div>
-            </div>
-            <div className="message left">
-                <div className="message-box">That's great to hear!</div>
-            </div>
-            <div className="message right">
-                <div className="message-box">What about you?</div>
-            </div>
+        <div id="conversationBox" className="conversation-box" onClick={printConversation}>
+            {(chatLoadStatus==0) 
+          ? (<CircularLoader/>) 
+          : (chatLoadStatus==1)
+          ? ( currentChatConversation.length > 0
+            ? currentChatConversation.map((message) => (
+                <Message msgType={message.msgType} msgText={message.msgText}
+                />
+            ))
+            : <div>No Conversation Available</div>                                                    //<HistoryChatBox text="New Chat.." />
+          )
+          : (chatLoadStatus==-1)
+          ? (
+            <div>Error loading Conversation</div>
+          )
+          : <div>Default</div>
+      }
         </div>
     );
 };

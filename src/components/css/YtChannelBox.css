@@ -12,9 +12,15 @@
     overflow: hidden;
     box-shadow: 0 1px 8px var(--border-primary);
     z-index: 1;
+    cursor: pointer;
 }
 
-.yt-channel-box:hover{
+.channel-loading{
+    cursor: progress;
+}
+
+/* .yt-channel-box:hover */
+.highlight{
     background-color: var(--border-primary);
 }
 
@@ -29,12 +35,15 @@
     transition: width 1s ease, height 1s ease; /* Smooth transitions */
 }
 
-/* Expanded state */
-.expanded {
-    position: absolute;
+.yt-channel-box:hover .icon{
     width: 50px;
     height: 50px;
-    overflow:visible;
+}
+
+/* Expanded state */
+.expanded {
+    width: 50px;
+    height: 50px;
     z-index: 2;
 }
 

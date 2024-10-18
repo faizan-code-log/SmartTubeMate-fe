@@ -1,6 +1,12 @@
 const ENDPOINTS = {
     ADD_CHANNEL: (channelUrl) => `add_channel?channel_url=${channelUrl}`,
-    GET_CHANNELS_LIST: () => 'load_channels'
+    GET_CHANNELS_LIST: () => 'load_channels',
+    UPDATE_CHANNEL: (channelId) => `channels/${channelId}/update_channel`,
+    LOAD_A_CHANNEL: (channelId) => `load_channel?channel_id=${channelId}`,
+    GET_CHANNEL_CHATS: (channelId) => `channels/${channelId}/chats`,
+    ADD_NEW_CHAT: (channelId) => `channels/${channelId}/add_chat`,
+    GET_CONVERSATION: (channelId, chatId) => `channel/${channelId}/chat/${chatId}`,
+    GET_QUERY_WEBSOCKET: (channelId, chatId) => `ws://localhost:8000/ws/chat/${channelId}/${chatId}`,
 };
 
 export default ENDPOINTS;

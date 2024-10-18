@@ -11,7 +11,7 @@ const ChatLayout = () => {
         <div className="chat-layout">
             <Header isVisible={showHeader}/>
             <ConversationBox/>
-            <QueryBox setShowHeader={setShowHeader}/>
+            <QueryBox setShowHeader={setShowHeader} />
         </div>
     );
 };

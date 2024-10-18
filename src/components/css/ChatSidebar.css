@@ -8,6 +8,8 @@
     /* border-radius: 30px; */
     overflow-y: scroll;  /* Enables vertical scrolling */
     overflow-x: hidden;
+    align-items: center;
+    
 
     /* Hide scrollbar for WebKit browsers (Chrome, Safari) */
     -webkit-overflow-scrolling: touch;  /* Smooth scrolling on iOS */
