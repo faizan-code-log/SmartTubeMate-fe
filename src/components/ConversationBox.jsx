@@ -3,6 +3,7 @@ import './css/ConversationBox.css'
 import Message from "./Message";
 import CircularLoader from "./loader";
 import { useSelector } from "react-redux";
+import YouTubeVideoCarousel from "./YoutubeVideoCarousel";
 
 const ConversationBox = () => {
     const currentChatConversation = useSelector((state) => state.currentChatConversation.conversation);
@@ -30,8 +31,10 @@ const ConversationBox = () => {
           : (chatLoadStatus==1)
           ? ( currentChatConversation.length > 0
             ? currentChatConversation.map((message) => (
-                <Message msgType={message.msgType} msgText={message.msgText}
-                />
+                <div>
+                    {(message.msgType === 2) ? <YouTubeVideoCarousel videos={message.metadata}/> : null}
+                    <Message msgType={message.msgType} msgText={message.msgText} />
+                </div>
             ))
             : <div>No Conversation Available</div>                                                    //<HistoryChatBox text="New Chat.." />
           )

@@ -109,7 +109,7 @@ const Icon = ({isloading, imgSrc}) => {
         <div className={`icon ${localLoad ? 'expanded' : 'shrunk'}`}>
             <img 
                 src={imgSrc}
-                alt="yt channel icon"
+                alt="icon"
                 className="yt-icon-pic"
             />
         </div>

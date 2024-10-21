@@ -11,19 +11,30 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { fetchChannels } from './ChannelSidebar';
+import { useDispatch } from 'react-redux';
+
+// https://www.youtube.com/c/BBCNews/videos
+// https://www.youtube.com/c/DawnNewsEnglish/videos
 
 export default function AddButtonForm() {
   const [channelUrl, setchannelUrl] = useState('');
+  const [inProcess, setInProcess] = useState(false);
+  const dispatch = useDispatch();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!channelUrl || channelUrl.trim() === '') {
       alert('Channel URL cannot be empty');
       return;
     }
+    setInProcess(true);
     console.log('Submitted channel URL:', channelUrl);
-    ApiManager.addChannel(channelUrl)
+    var tempUrl = channelUrl;
+    await ApiManager.addChannel(tempUrl)
     setchannelUrl('');
+    setInProcess(false);
+    await fetchChannels(dispatch);
   };
 
   const handleInputChange = (event) => {
@@ -50,6 +61,7 @@ export default function AddButtonForm() {
               value={channelUrl}
               onChange={handleInputChange}
               className="w-full"
+              disabled={inProcess}
             />
           </div>
           {/* <div className="space-y-2">
@@ -61,8 +73,8 @@ export default function AddButtonForm() {
               className="w-full"
             />
           </div> */}
-          <Button type="submit" className="w-full">
-            Add Channel
+          <Button type="submit" className="w-full" disabled={inProcess}>
+            {inProcess ? 'Adding Channel...' : 'Add Channel'}
           </Button>
         </form>
       </DialogContent>

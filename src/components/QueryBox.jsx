@@ -220,44 +220,6 @@ const QueryBox = ({ setShowHeader }) => {
     const [ws, setWs] = useState(null);
     const maxId = 1;
 
-    // useEffect(() => {
-    //     const websocket = ApiManager.getQueryWebSocket(selectedChannel, selectedChat);
-    //     setWs(websocket);
-
-    //     websocket.onopen = () => {
-    //         console.log("WebSocket connection opened");
-    //     };
-
-    //     websocket.onmessage = (event) => {
-    //         const data = event.data;
-    //         try {
-    //             const json = JSON.parse(data);
-    //             if (json.status === "success") {
-    //                 console.log("Metadata received:", json.metadata);
-    //                 setMetadata(json.metadata);  // Store metadata
-    //             }
-    //         } catch (e) {
-    //             // Handle the streaming response
-    //             console.log("Received character response: " + data);
-    //             typeMessage(data);  // Call function to type message character by character
-    //         }
-    //     };
-
-    //     websocket.onclose = () => {
-    //         console.log("WebSocket connection closed");
-    //     };
-
-    //     websocket.onerror = (error) => {
-    //         console.error("WebSocket error:", error);
-    //     };
-
-    //     return () => {
-    //         if (websocket && websocket.readyState === WebSocket.OPEN) {
-    //             websocket.close();
-    //         }
-    //     };
-    // }, [selectedChannel, selectedChat]);
-
     const typeMessage = (char) => {
         if(char === '[End of Response]'){
             return;
@@ -284,11 +246,6 @@ const QueryBox = ({ setShowHeader }) => {
                 websocket.send(query); // Send the query when the WebSocket is open
             };
 
-            dispatch(addNewMessageToConversation({      
-                "msgType": 2,
-                "msgText": ''
-              }));
-
             websocket.onmessage = (event) => {
                 const data = event.data;
                 try {
@@ -296,6 +253,12 @@ const QueryBox = ({ setShowHeader }) => {
                     if (json.status === "success") {
                         console.log("Metadata received:", json.metadata);
                         setMetadata(json.metadata);  // Store metadata
+
+                        dispatch(addNewMessageToConversation({      
+                            "msgType": 2,
+                            "msgText": '',
+                            "metadata": json.metadata,
+                          }));
                     }
                 } catch (e) {
                     // console.log("Received character response: " + data);

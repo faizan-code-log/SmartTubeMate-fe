@@ -4,6 +4,8 @@
     width: calc(100% - 20%); /* Adjust width to account for sidebar */
     box-sizing: border-box;
     background-color: var(--light-primary);
+    overflow-x: hidden;
+    overflow-y: auto;  
 }
 
 .header {

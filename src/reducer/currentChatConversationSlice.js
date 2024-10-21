@@ -6,8 +6,11 @@ export const currentChatConversationSlice = createSlice({
         maxId: 0,
         conversation :  [{
         "id": 1,
-        "msgType": 1,
-        "msgText": "Test Message for initial state"
+        "msgType": 2,
+        "msgText": "Test Message for initial state",
+        "metadata": [
+            { end: 74.72, start: 20.0, title: "US envoy in Beirut as ceasefire talks under way  BBC News", upload_date: 2024-10-21, video_id: "MDB99oXZPgs"},
+        ]
       }]}, 
         reducers: {
         setCurrentChatConversation: (state, action) => {
@@ -22,6 +25,7 @@ export const currentChatConversationSlice = createSlice({
                 id: state.maxId + 1,
                 msgType: action.payload.msgType,
                 msgText: action.payload.msgText,
+                metadata: action.payload.metadata,
             };
             state.conversation.push(newMessage);
         },
