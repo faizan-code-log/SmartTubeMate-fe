@@ -1,23 +1,49 @@
-import React from "react";
+import React, { useEffect } from "react";
 import './css/ConversationBox.css'
+import Message from "./Message";
+import CircularLoader from "./loader";
+import { useSelector } from "react-redux";
+import YouTubeVideoCarousel from "./YoutubeVideoCarousel";
 
 const ConversationBox = () => {
+    const currentChatConversation = useSelector((state) => state.currentChatConversation.conversation);
+    const chatLoadStatus = useSelector((state) => state.selectedChatLoadStatus.conversationStatus);
+
+    function updateScroll(){
+        var element = document.getElementById("conversationBox");
+        element.scrollTop = element.scrollHeight;
+    }
+
+    useEffect(()=> {
+        // console.log("In useEffect currentChatConversation")
+        // console.log(currentChatConversation);
+        updateScroll();
+    }, [currentChatConversation]);
+
+    const printConversation = () => {
+        console.log(currentChatConversation);
+    }
+
     return(
-        <div className="conversation-box">
-            <div class="message left">
-                <div class="message-box">Check Media Queries: Ensure that any media queries aren’t altering the layout in a way that causes the overlap.
-                    Inspect the Elements: Use browser developer tools to inspect the header and sidebar elements. Look at their computed styles, positioning, and any margin or padding that might affect the layout.
+        <div id="conversationBox" className="conversation-box" onClick={printConversation}>
+            {(chatLoadStatus==0) 
+          ? (<CircularLoader/>) 
+          : (chatLoadStatus==1)
+          ? ( currentChatConversation.length > 0
+            ? currentChatConversation.map((message) => (
+                <div>
+                    {(message.msgType === 2) ? <YouTubeVideoCarousel videos={message.metadata}/> : null}
+                    <Message msgType={message.msgType} msgText={message.msgText} />
                 </div>
-            </div>
-            <div class="message right">
-                <div class="message-box">I'm good, thank you!</div>
-            </div>
-            <div class="message left">
-                <div class="message-box">That's great to hear!</div>
-            </div>
-            <div class="message right">
-                <div class="message-box">What about you?</div>
-            </div>
+            ))
+            : <div>No Conversation Available</div>                                                    //<HistoryChatBox text="New Chat.." />
+          )
+          : (chatLoadStatus==-1)
+          ? (
+            <div>Error loading Conversation</div>
+          )
+          : <div>Default</div>
+      }
         </div>
     );
 };

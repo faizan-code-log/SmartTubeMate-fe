@@ -1,12 +1,37 @@
 .conversation-box {
     flex: 1;
     display: flex;
-    flex-flow: column-reverse;
+    flex-flow: column;
     gap: 10px;
-    width: 80%;
-    margin: 0 auto;
-    padding: 15px
+    width: 100%;
+    padding: 15px 10%;
+    overflow-x: hidden;
+    overflow-y: auto;   
 }
+
+.conversation-box::-webkit-scrollbar{
+    width: 12px;
+    background: transparent;
+}
+
+.conversation-box::-webkit-scrollbar-track{
+    width: 12px;
+    background: transparent;
+    border-radius: 15px;
+}
+
+.conversation-box::-webkit-scrollbar-thumb{
+    width: 12px;
+    background: transparent;
+    border-radius: 15px;
+}
+
+.conversation-box:hover::-webkit-scrollbar-thumb{
+    width: 12px;
+    background: var(--border-primary);
+    border-radius: 15px;
+}
+
 
 .message {
     display: flex;
@@ -30,7 +55,7 @@
 }
 
 .message.right .message-box {
-    background-color: var(--lighter-primary) ; /*#d1f7d6;*/
+    background-color: var(--border-primary) ; /*#d1f7d6;*/
 }
 
 .message.left .message-box::before {

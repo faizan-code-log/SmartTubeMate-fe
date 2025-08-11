@@ -1,0 +1,49 @@
+import { createSlice } from "@reduxjs/toolkit";
+
+export const currentChatConversationSlice = createSlice({
+    name: 'currentChatConversationSlice',
+    initialState: {
+        maxId: 0,
+        conversation :  [{
+        "id": 1,
+        "msgType": 2,
+        "msgText": "Test Message for initial state",
+        "metadata": [
+            { end: 74.72, start: 20.0, title: "US envoy in Beirut as ceasefire talks under way  BBC News", upload_date: 2024-10-21, video_id: "MDB99oXZPgs"},
+        ]
+      }]}, 
+        reducers: {
+        setCurrentChatConversation: (state, action) => {
+            state.conversation = action.payload; // Setting selected Chat's conversation
+          },
+        
+        addNewMessageToConversation: (state, action) => {
+            // Find the max ID in the existing conversation
+            const max_Id = state.conversation.reduce((max, msg) => Math.max(max, msg.id), 0);
+            state.maxId = max_Id;
+            const newMessage = {
+                id: state.maxId + 1,
+                msgType: action.payload.msgType,
+                msgText: action.payload.msgText,
+                metadata: action.payload.metadata,
+            };
+            state.conversation.push(newMessage);
+        },
+
+        addCharacterToMessage: (state, action) => {
+            console.log("Max Id: " + state.maxId);
+            // Find the message with the given id and msgType
+            const message = state.conversation.find(
+                (msg) => msg.id === state.maxId+1       // gujar
+            );
+            
+            if (message) {
+                // Append the character to the message's msgText
+                message.msgText += action.payload;
+            }
+        },
+    }
+})
+
+export const { setCurrentChatConversation, addNewMessageToConversation, addCharacterToMessage } = currentChatConversationSlice.actions;
+export default currentChatConversationSlice.reducer;

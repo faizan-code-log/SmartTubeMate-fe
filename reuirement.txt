@@ -1,0 +1,5 @@
+npx tailwindcss -i ./input.css -o ./output.css --watch 
+npm install lucide-react
+npx shadcn@latest add dialog input button 
+npm install @reduxjs/toolkit react-redux
+npm i @material-tailwind/react

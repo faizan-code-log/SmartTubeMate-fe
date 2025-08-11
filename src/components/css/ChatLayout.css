@@ -4,31 +4,34 @@
     width: calc(100% - 20%); /* Adjust width to account for sidebar */
     box-sizing: border-box;
     background-color: var(--light-primary);
+    overflow-x: hidden;
+    overflow-y: auto;  
 }
 
 .header {
     display: flex;
-    height: 40px; 
     background: var(--light-primary); 
     position: sticky;
     width: 100%; /* Adjust width to account for sidebar */
     box-sizing: border-box;
     justify-content: center; 
-    align-items: center; 
-    margin: 10px 0;
+    align-items: center;
+    padding: 10px 0;
+    overflow: hidden;
+    height: 50px;
+    transition: height 0.9s ease, opacity 0.3s ease;
   }
   
 .header h1 {
   /* font-family: "Rockwell Extra Bold", "Rockwell Bold", monospace;  */
   font-family: var(--font-primary), "Rockwell Extra Bold", "Rockwell Bold", monospace;
-  font-size: 24px; 
   font-style: normal; 
   font-variant: normal; 
   font-weight: 700; 
   line-height: 26.4px;
   text-align: center;
   color: var(--orange-color); /*#D06C4A; */
-  font-size: 2rem; /* Adjust as necessary */
+  font-size: 1.5rem; /* Adjust as necessary */
 }
 
 .conversation-box{
