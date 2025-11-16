@@ -2,39 +2,49 @@
     flex: 1;
     display: flex;
     flex-flow: column;
-    gap: 10px;
+    gap: var(--space-lg);
     width: 100%;
-    padding: 15px 10%;
+    padding: var(--space-xl) 8%;
     overflow-x: hidden;
-    overflow-y: auto;   
+    overflow-y: auto;
+    background: linear-gradient(180deg, var(--light-primary) 0%, var(--contrast-primary) 100%);
 }
 
 .conversation-box::-webkit-scrollbar{
-    width: 12px;
+    width: 8px;
     background: transparent;
 }
 
 .conversation-box::-webkit-scrollbar-track{
-    width: 12px;
     background: transparent;
-    border-radius: 15px;
+    border-radius: var(--radius-full);
 }
 
 .conversation-box::-webkit-scrollbar-thumb{
-    width: 12px;
-    background: transparent;
-    border-radius: 15px;
+    background: var(--gray-300);
+    border-radius: var(--radius-full);
+    transition: background var(--transition-fast);
 }
 
 .conversation-box:hover::-webkit-scrollbar-thumb{
-    width: 12px;
-    background: var(--border-primary);
-    border-radius: 15px;
+    background: var(--gray-400);
 }
-
 
 .message {
     display: flex;
+    margin-bottom: var(--space-md);
+    animation: messageSlideIn 0.3s ease-out;
+}
+
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .message.left {
@@ -46,29 +56,124 @@
 }
 
 .message-box {
-    padding: 10px 15px;
-    border-radius: 10px;
-    max-width: 80%;
-    background-color: var(--orange-color); /* #f1f1f1;*/
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-xl);
+    max-width: 75%;
     word-wrap: break-word;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    transition: all var(--transition-fast);
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.message-box:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
 }
 
 .message.right .message-box {
-    background-color: var(--border-primary) ; /*#d1f7d6;*/
+    background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+    color: white;
+    border-bottom-right-radius: var(--radius-sm);
+}
+
+.message.left .message-box {
+    background: white;
+    color: var(--gray-800);
+    border: 1px solid var(--gray-200);
+    border-bottom-left-radius: var(--radius-sm);
 }
 
 .message.left .message-box::before {
     content: ''; 
     display: inline-block;
-    width: 20px; 
-    height: 20px;
+    width: 24px; 
+    height: 24px;
     background-image: url('../../assets/news-icon.svg'); 
     background-size: cover; 
     background-position: center; 
     border-radius: 50%; 
-    margin-right: 10px; 
-    vertical-align: middle; /* Align the image with the text */
-  }
+    margin-right: var(--space-md);
+    vertical-align: middle;
+    box-shadow: var(--shadow-sm);
+    border: 2px solid white;
+}
+
+/* Empty state styling */
+.conversation-box > div:only-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--gray-500);
+    font-family: var(--font-primary);
+    font-size: 1.1rem;
+    text-align: center;
+    padding: var(--space-2xl);
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-xl);
+    margin: var(--space-lg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: var(--shadow-md);
+}
+
+.conversation-box > div:only-child::before {
+    content: '💬';
+    font-size: 3rem;
+    margin-bottom: var(--space-md);
+    opacity: 0.7;
+}
+
+/* Error state styling */
+.conversation-box > div:only-child:contains("Error") {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: var(--orange-color);
+}
+
+.conversation-box > div:only-child:contains("Error")::before {
+    content: '⚠️';
+}
+
+/* Loading state enhancement */
+.conversation-box .loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: var(--space-2xl);
+}
+
+/* Message timestamp styling */
+.message {
+    position: relative;
+}
+
+.message::after {
+    content: attr(data-timestamp);
+    position: absolute;
+    bottom: -20px;
+    font-size: 0.75rem;
+    color: var(--gray-400);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.message:hover::after {
+    opacity: 1;
+}
+
+.message.left::after {
+    left: 0;
+}
+
+.message.right::after {
+    right: 0;
+}
 
 

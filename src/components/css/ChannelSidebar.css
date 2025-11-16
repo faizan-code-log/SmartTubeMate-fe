@@ -1,11 +1,358 @@
+
+/* Control Buttons Section */
+.control-buttons-section {
+  padding: var(--space-sm);
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.add-channel-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xs);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-200);
+  backdrop-filter: blur(10px);
+  width: 60px;
+  height: 60px;
+}
+
+.add-channel-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+  background: rgba(255, 255, 255, 1);
+  border-color: var(--accent-blue);
+}
+
+.add-channel-card:active {
+  transform: translateY(0);
+}
+
+.add-channel-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--gray-800);
+  text-align: center;
+}
+
+.add-channel-icon {
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  border-radius: 50%;
+  padding: var(--space-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  width: 36px;
+  height: 36px;
+}
+
+.add-icon {
+  transition: transform var(--transition-normal);
+  color: white;
+}
+
+.add-icon.rotated {
+  transform: rotate(45deg);
+}
+
+.add-channel-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.add-title {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.add-subtitle {
+  display: none;
+}
+
+
+.add-channel-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.add-channel-card:hover .add-channel-glow {
+  transform: translateX(100%);
+}
+
+/* Control Buttons (Search & Add) */
+.control-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--gray-200);
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  color: var(--gray-600);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+}
+
+.control-btn:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.control-btn:active {
+  transform: translateY(0);
+}
+
+.search-btn {
+  border-color: var(--gray-300);
+}
+
+.add-btn {
+  border-color: var(--gray-300);
+}
+
+.add-icon {
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* Wrapper for AddButtonForm to override its styling */
+.add-button-wrapper {
+  display: contents;
+}
+
+.add-button-wrapper .add-channel-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--gray-200);
+  border-radius: 50%;
+  padding: 0;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.add-button-wrapper .add-channel-card:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: var(--accent-blue);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.add-button-wrapper .add-channel-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-600);
+  flex-direction: row;
+  gap: 0;
+}
+
+.add-button-wrapper .add-channel-card:hover .add-channel-content {
+  color: var(--accent-blue);
+}
+
+.add-button-wrapper .add-channel-card:hover .add-icon {
+  color: var(--accent-blue);
+}
+
+.add-button-wrapper .add-channel-text {
+  display: none;
+}
+
+.add-button-wrapper .add-channel-glow {
+  display: none;
+}
+
+.add-button-wrapper .add-channel-icon {
+  background: none;
+  border: none;
+  box-shadow: none;
+  width: auto;
+  height: auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-button-wrapper .add-icon {
+  color: var(--gray-600);
+}
+
+/* Channel Wrapper for positioning badge */
+.channel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* More Channels Badge on last channel */
+.more-badge {
+  position: absolute;
+  bottom: -8px;
+  right: -8px;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  border: 2px solid white;
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+  line-height: 1;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Modern Dialog Styles */
+.modern-dialog {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+}
+
+.modern-dialog-header {
+  text-align: center;
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--gray-200);
+  margin-bottom: var(--space-lg);
+}
+
+.dialog-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+.modern-dialog-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: var(--space-sm);
+  letter-spacing: -0.02em;
+}
+
+.dialog-description {
+  color: var(--gray-600);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.input-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: var(--space-sm);
+}
+
+.label-icon {
+  color: var(--accent-blue);
+}
+
+.modern-input {
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  font-size: 15px;
+  transition: all var(--transition-normal);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.modern-input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  outline: none;
+}
+
+.input-hint {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin: 0;
+  margin-top: var(--space-xs);
+}
+
+.modern-submit-button {
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 100%;
+  box-shadow: var(--shadow-md);
+}
+
+.modern-submit-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.modern-submit-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
 .channel-sidebar{
     /* padding: 10px 0; */
-    width: 20%;
+    width: 90px;
     display: flex;
     flex-direction: column;
-    background-color: var(--lighter-primary); /*rgba(222,216,196,255);*/
-    border-right: 2px solid var(--border-primary);
+    background: linear-gradient(180deg, var(--lighter-primary) 0%, var(--contrast-primary) 100%);
+    border-right: 1px solid var(--gray-200);
     align-items: center;
+    height: 100vh; /* Full height */
+    padding-top: 60px; /* Space for fixed header */
+    overflow: visible; /* Allow tooltip overflow */
+    flex-shrink: 0; /* Prevent shrinking */
+    backdrop-filter: blur(10px);
     /* border-radius: 30px; */
 }
 
@@ -14,8 +361,8 @@
 } */
 
 .add-button-box{
-    background-color: rgb(232,230,214);
-    height: 50px;
+    background: rgba(255, 255, 255, 0.9);
+    height: 40px; /* Reduce height */
     width: 100%;
     display: flex;           /* Use Flexbox */
     flex-direction: column;
@@ -23,18 +370,124 @@
     /* justify-content: start; */
     box-sizing: border-box; /* Ensure padding and border are included in the total width */
     overflow: hidden;
+    flex-shrink: 0; /* Prevent shrinking */
+    border-bottom: 1px solid var(--gray-200);
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-fast);
 }
 
 .add-button-box:hover{
     cursor: pointer;
-    background-color: var(--border-primary);
+    background: rgba(255, 255, 255, 1);
+    box-shadow: var(--shadow-md);
 }
 
 .add-button{
     align-self: center;
     justify-content: center;
+    transition: all var(--transition-fast);
+}
+
+.add-button:hover {
+    transform: scale(1.1);
+    color: var(--accent-blue);
 }
 
 .dialog-add-channel-button{
-    background-color: var(--border-primary);
+    background-color: var(--accent-blue);
+}
+
+/* Enhanced dialog styling */
+.add-button-box.p-2 {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+.add-button-box.p-2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s;
+}
+
+.add-button-box.p-2:hover::before {
+    left: 100%;
+}
+
+.add-button-box.p-2:hover {
+    background: rgba(255, 255, 255, 1);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+/* Fixed channels container (no scroll) */
+.channels-container-fixed {
+    flex: 1;
+    width: 100%;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 0 15px 0; /* Reduced padding for better spacing */
+    gap: 5px; /* Reduced gap from 8px to 5px */
+    max-height: calc(100vh - 180px); /* Ensure it doesn't exceed available space */
+}
+
+
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .channel-sidebar {
+        width: 50px;
+        height: 100vh;
+        padding-top: 60px;
+    }
+    
+    .channels-container {
+        max-height: calc(100vh - 200px);
+    }
+    
+    .add-channel-card {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .add-channel-icon {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .add-title {
+        font-size: 7px;
+    }
+}
+
+/* Responsive design for very small screens */
+@media (max-width: 480px) {
+    .channel-sidebar {
+        width: 45px;
+        height: 100vh;
+        padding-top: 60px;
+    }
+    
+    .add-channel-card {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .add-channel-icon {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .add-title {
+        font-size: 6px;
+    }
 }

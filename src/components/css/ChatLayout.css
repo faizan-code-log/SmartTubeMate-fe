@@ -1,37 +1,60 @@
 .chat-layout {
     display: flex;
     flex-direction: column;
-    width: calc(100% - 20%); /* Adjust width to account for sidebar */
+    flex: 1; /* Take remaining space after sidebar */
     box-sizing: border-box;
     background-color: var(--light-primary);
     overflow-x: hidden;
-    overflow-y: auto;  
+    overflow-y: auto;
+    min-width: 0; /* Allow flex item to shrink below content size */
 }
 
 .header {
     display: flex;
-    background: var(--light-primary); 
+    background: linear-gradient(135deg, var(--light-primary) 0%, var(--contrast-primary) 100%);
     position: sticky;
-    width: 100%; /* Adjust width to account for sidebar */
+    width: 100%;
     box-sizing: border-box;
     justify-content: center; 
     align-items: center;
-    padding: 10px 0;
+    padding: var(--space-lg) var(--space-xl);
     overflow: hidden;
-    height: 50px;
-    transition: height 0.9s ease, opacity 0.3s ease;
-  }
+    height: 60px;
+    transition: all var(--transition-normal);
+    border-bottom: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(10px);
+    z-index: var(--z-sticky);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: 1200px;
+}
+
+.header-text {
+  flex: 1;
+  text-align: center;
+}
   
 .header h1 {
-  /* font-family: "Rockwell Extra Bold", "Rockwell Bold", monospace;  */
-  font-family: var(--font-primary), "Rockwell Extra Bold", "Rockwell Bold", monospace;
+  font-family: var(--font-primary);
   font-style: normal; 
   font-variant: normal; 
   font-weight: 700; 
-  line-height: 26.4px;
+  line-height: 1.4;
   text-align: center;
-  color: var(--orange-color); /*#D06C4A; */
-  font-size: 1.5rem; /* Adjust as necessary */
+  background: linear-gradient(135deg, var(--orange-color) 0%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.75rem;
+  letter-spacing: -0.025em;
+  text-shadow: none;
+  margin: 0;
 }
 
 .conversation-box{
@@ -39,47 +62,93 @@
 }
 
 .query-box {
-  margin: 20px 100px;
-  height: 40px;
-  min-width: 300px; /* Minimum width to prevent the box from shrinking too much */
+  margin: var(--space-xl) var(--space-2xl);
+  height: 56px;
+  min-width: 400px;
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  transition: all 0.3s ease-in-out;
-  border: 2px solid rgb(208, 200, 172);
-  border-radius: 10px;
-  background-color: white;
+  transition: all var(--transition-normal);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
   box-sizing: border-box;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.query-box:focus-within {
+  border-color: var(--accent-blue);
+  box-shadow: var(--shadow-xl), 0 0 0 3px rgba(59, 130, 246, 0.1);
+  transform: translateY(-2px);
 }
 
 .news-icon {
-  padding: 8px 15px;
-  padding-right: 20px;
-  width: 30px; 
-  height: 30px; 
+  padding: var(--space-md) var(--space-lg);
+  padding-right: var(--space-xl);
+  width: 32px; 
+  height: 32px;
+  opacity: 0.7;
+  transition: opacity var(--transition-fast);
+}
+
+.query-box:focus-within .news-icon {
+  opacity: 1;
 }
 
 .query-form{
   box-sizing: border-box;
   display: flex;
   flex-grow: 1;
-  height: 30px;
+  height: 100%;
+  align-items: center;
 }
 
-/* Style for the input field */
 .query-input {
   border: none;
   outline: none;
   flex-grow: 1;
-  height: 30px;
-  font-size: 14px;
+  height: 100%;
+  font-size: 16px;
   font-family: var(--font-primary);
+  background: transparent;
+  color: var(--gray-800);
+  padding: 0 var(--space-md);
+}
+
+.query-input::placeholder {
+  color: var(--gray-400);
+  font-weight: 400;
+}
+
+.submit-button {
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: var(--space-sm) var(--space-md);
+  margin-right: var(--space-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+
+.submit-button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.submit-button:active {
+  transform: translateY(0);
 }
 
 .submit-icon {
-  padding-right: 10px;
   width: 20px; 
-  height: 28px; 
-  cursor: pointer;
+  height: 20px;
+  filter: brightness(0) invert(1);
 }

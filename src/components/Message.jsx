@@ -1,4 +1,5 @@
 import React from "react";
+import ReactMarkdown from 'react-markdown';
 import './css/ConversationBox.css'
 
 const Message = ({msgText, msgType}) => {
@@ -11,14 +12,7 @@ const Message = ({msgText, msgType}) => {
     return(
         <div className={`message ${msgType === 1 ? 'right' : 'left'}`} onClick={print}>
             <div className='message-box'>
-                {String(msgText).includes('\n') ?
-                    (String(msgText).split('\n').map((line, index) => (
-                        <div key={index}>{line}</div>))
-                    )
-                    : (
-                        <div>{msgText}</div>
-                    )
-                }
+                <ReactMarkdown>{String(msgText)}</ReactMarkdown>
             </div>
         </div>
     )

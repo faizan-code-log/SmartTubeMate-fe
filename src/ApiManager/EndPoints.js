@@ -6,7 +6,7 @@ const ENDPOINTS = {
     GET_CHANNEL_CHATS: (channelId) => `channels/${channelId}/chats`,
     ADD_NEW_CHAT: (channelId) => `channels/${channelId}/add_chat`,
     GET_CONVERSATION: (channelId, chatId) => `channel/${channelId}/chat/${chatId}`,
-    GET_QUERY_WEBSOCKET: (channelId, chatId) => `ws://localhost:8000/ws/chat/${channelId}/${chatId}`,
+    STREAM_CHAT_RESPONSE: (channelId, chatId) => `chat/${channelId}/${chatId}/stream`,
 };
 
 export default ENDPOINTS;

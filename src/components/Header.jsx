@@ -1,42 +1,30 @@
-import React, {useState, useEffect} from 'react';
-import './css/ChatLayout.css';
+import React from 'react';
+import AccountPicBox from './AccountPicBox';
+import './css/Header.css';
 
-// const Header = ({ isVisible}) => {
-//   if (!isVisible) return null;
-
-//   return (
-//     <div className="header" >
-//       <h1>Stay informed, with the news that matters...</h1>
-//     </div>
-//   );
-// };
-
-const Header = ({ isVisible}) => {
-  const [height, setHeight] = useState(isVisible ? '50px' : '0px');
-  const [opacity, setOpacity] = useState(isVisible ? 1 : 0);
-
-  useEffect(() => {
-      if (isVisible) {
-          setHeight('50px');
-          setOpacity(1);
-      } else {
-          setOpacity(0);
-          setTimeout(() => setHeight('0px'), 300);  // Delay shrinking height until opacity transition ends
-      }
-  }, [isVisible]);
-
+const Header = () => {
   return (
-      <div
-          className="header"
-          style={{
-              height: height,
-              opacity: opacity,
-              overflow: 'hidden',
-              transition: 'height 0.9s ease, opacity 0.3s ease',
-          }}
-      >
-          <h1>Stay informed, with the news that matters...</h1>
+    <header className="app-header">
+      <div className="header-content">
+        <div className="header-left">
+          <div className="header-logo">
+            <div className="simple-logo">
+              <div className="logo-design">
+                <div className="logo-circle"></div>
+                <div className="logo-play"></div>
+              </div>
+            </div>
+          </div>
+          <div className="header-tagline">
+            <h1 className="app-title">SmartTubeMate</h1>
+            <p className="app-subtitle">AI-Powered YouTube Content Assistant</p>
+          </div>
+        </div>
+        <div className="header-right">
+          <AccountPicBox />
+        </div>
       </div>
+    </header>
   );
 };
 

@@ -202,7 +202,7 @@
 
 // export default QueryBox;
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import './css/ChatLayout.css';
 import newsIcon from '../assets/news-icon.svg';
 import submitIcon from '../assets/upload-icon.svg';
@@ -217,8 +217,7 @@ const QueryBox = ({ setShowHeader }) => {
     const [query, setQuery] = useState('');
     const [messages, setMessages] = useState('');
     const [metadata, setMetadata] = useState([]);
-    const [ws, setWs] = useState(null);
-    const maxId = 1;
+    const [isStreaming, setIsStreaming] = useState(false);
 
     const typeMessage = (char) => {
         if(char === '[End of Response]'){
@@ -228,62 +227,58 @@ const QueryBox = ({ setShowHeader }) => {
         dispatch(addCharacterToMessage(char))
     };
 
-    const submitQuery = (e) => {
+    const submitQuery = async (e) => {
         e.preventDefault();
-        if (query.trim() !== '') {
-            console.log('User Query:', query);
+        if (query.trim() !== '' && !isStreaming) {
+            const userQuery = query.trim();
+            console.log('User Query:', userQuery);
+            
+            // Add user message to conversation
             dispatch(addNewMessageToConversation({
                 "msgType": 1,
-                "msgText": query
-              }));
-            setShowHeader(false);
-            ////////////////
-            // Establish a new WebSocket connection for the query
-            const websocket = ApiManager.getQueryWebSocket(selectedChannel, selectedChat);
-
-            websocket.onopen = () => {
-                console.log("WebSocket connection opened");
-                websocket.send(query); // Send the query when the WebSocket is open
-            };
-
-            websocket.onmessage = (event) => {
-                const data = event.data;
-                try {
-                    const json = JSON.parse(data);
-                    if (json.status === "success") {
-                        console.log("Metadata received:", json.metadata);
-                        setMetadata(json.metadata);  // Store metadata
-
-                        dispatch(addNewMessageToConversation({      
-                            "msgType": 2,
-                            "msgText": '',
-                            "metadata": json.metadata,
-                          }));
-                    }
-                } catch (e) {
-                    // console.log("Received character response: " + data);
-                    typeMessage(data);  // Call function to type message character by character
-                }
-            };
-
-            websocket.onclose = () => {
-                console.log("WebSocket connection closed");
-            };
-
-            websocket.onerror = (error) => {
-                console.error("WebSocket error:", error);
-            };
-
-            setWs(websocket); // Set the WebSocket instance
-
+                "msgText": userQuery
+            }));
+            
+            if (typeof setShowHeader === 'function') {
+                setShowHeader(false);
+            }
+            
+            setIsStreaming(true);
             setQuery(''); // Clear the input after submitting
 
-            // Clean up the WebSocket connection when the component unmounts or new query is sent
-            return () => {
-                if (websocket && websocket.readyState === WebSocket.OPEN) {
-                    websocket.close();
+            // Stream chat response using SSE
+            await ApiManager.streamChatResponse(
+                selectedChannel,
+                selectedChat,
+                userQuery,
+                {
+                    onMetadata: (metadata) => {
+                        console.log("Metadata received:", metadata);
+                        setMetadata(metadata);
+                        
+                        // Add bot message placeholder with metadata
+                        dispatch(addNewMessageToConversation({
+                            "msgType": 2,
+                            "msgText": '',
+                            "metadata": metadata,
+                        }));
+                    },
+                    onToken: (token) => {
+                        // Add each token/character to the message
+                        typeMessage(token);
+                    },
+                    onComplete: () => {
+                        console.log("Streaming completed");
+                        setIsStreaming(false);
+                    },
+                    onError: (error) => {
+                        console.error("Streaming error:", error);
+                        setIsStreaming(false);
+                        // Optionally show error to user
+                        alert('Error streaming response: ' + error);
+                    }
                 }
-            };
+            );
         }
     };
 

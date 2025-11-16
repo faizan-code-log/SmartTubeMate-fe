@@ -4,18 +4,32 @@ export const currentChatConversationSlice = createSlice({
     name: 'currentChatConversationSlice',
     initialState: {
         maxId: 0,
-        conversation :  [{
-        "id": 1,
-        "msgType": 2,
-        "msgText": "Test Message for initial state",
-        "metadata": [
-            { end: 74.72, start: 20.0, title: "US envoy in Beirut as ceasefire talks under way  BBC News", upload_date: 2024-10-21, video_id: "MDB99oXZPgs"},
-        ]
-      }]}, 
-        reducers: {
+        conversation: [],
+        isLoading: false,
+        error: null
+    }, 
+    reducers: {
         setCurrentChatConversation: (state, action) => {
             state.conversation = action.payload; // Setting selected Chat's conversation
-          },
+            state.isLoading = false;
+            state.error = null;
+        },
+        
+        clearConversation: (state) => {
+            state.conversation = [];
+            state.maxId = 0;
+            state.isLoading = false;
+            state.error = null;
+        },
+        
+        setConversationLoading: (state, action) => {
+            state.isLoading = action.payload;
+        },
+        
+        setConversationError: (state, action) => {
+            state.error = action.payload;
+            state.isLoading = false;
+        },
         
         addNewMessageToConversation: (state, action) => {
             // Find the max ID in the existing conversation
@@ -45,5 +59,12 @@ export const currentChatConversationSlice = createSlice({
     }
 })
 
-export const { setCurrentChatConversation, addNewMessageToConversation, addCharacterToMessage } = currentChatConversationSlice.actions;
+export const { 
+    setCurrentChatConversation, 
+    addNewMessageToConversation, 
+    addCharacterToMessage,
+    clearConversation,
+    setConversationLoading,
+    setConversationError
+} = currentChatConversationSlice.actions;
 export default currentChatConversationSlice.reducer;

@@ -7,7 +7,9 @@ const SidebarContainer = () => {
   return (
     <div className='sidebar-container'>
       <ChannelSidebar/>
-      <ChatSidebar/>
+      <div className="chat-sidebar-wrapper">
+        <ChatSidebar />
+      </div>
     </div>
   );
 };

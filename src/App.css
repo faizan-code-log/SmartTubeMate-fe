@@ -1,22 +1,108 @@
 .app-container {
   height: 100vh; 
-  background-color: rgba(233,231,218,255); 
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+  animation: backgroundShift 20s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundShift {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    transform: scale(1.1) rotate(1deg);
+  }
 }
 
 .app-layout{
   display: flex;
   flex-direction: row;
-  height: 100%; /* Make it take the full viewport height */
+  height: 100vh; /* Full viewport height */
   width: 100%;  
-  background-color: rgb(241,240,229); /*rgba(222,216,196,255); */
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--shadow-xl);
 }
 
 :root {
-  --border-primary: rgb(208, 200, 172); /*rgb(223, 222, 201);  Your single color */
-  --light-primary: rgb(240,240,229); 
-  --contrast-primary: rgb(232,230,214);
-  --dark-primary: rgb(91, 91, 70); /*rgb(235,234,221);*/
-  --lighter-primary: rgb(232,230,214); /* rgb(235,234,221);*/
-  --orange-color: rgba(217,119,87,255);
-  --font-primary: 'News Cycle'; /*'M PLUS 1 Code' */
+  /* Enhanced Color Palette */
+  --border-primary: rgb(208, 200, 172);
+  --light-primary: rgb(248, 250, 252);
+  --contrast-primary: rgb(241, 245, 249);
+  --dark-primary: rgb(51, 65, 85);
+  --lighter-primary: rgb(248, 250, 252);
+  --orange-color: rgb(239, 68, 68);
+  
+  /* Modern Accent Colors */
+  --accent-blue: rgb(59, 130, 246);
+  --accent-green: rgb(34, 197, 94);
+  --accent-purple: rgb(147, 51, 234);
+  --accent-yellow: rgb(234, 179, 8);
+  
+  /* Neutral Colors */
+  --gray-50: rgb(249, 250, 251);
+  --gray-100: rgb(243, 244, 246);
+  --gray-200: rgb(229, 231, 235);
+  --gray-300: rgb(209, 213, 219);
+  --gray-400: rgb(156, 163, 175);
+  --gray-500: rgb(107, 114, 128);
+  --gray-600: rgb(75, 85, 99);
+  --gray-700: rgb(55, 65, 81);
+  --gray-800: rgb(31, 41, 55);
+  --gray-900: rgb(17, 24, 39);
+  
+  /* Typography */
+  --font-primary: 'Inter', 'News Cycle', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Consolas', monospace;
+  
+  /* Spacing Scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  
+  /* Border Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+  
+  /* Z-Index Scale */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal: 1040;
+  --z-popover: 1050;
+  --z-tooltip: 1060;
 }

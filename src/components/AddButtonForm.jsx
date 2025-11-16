@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './css/ChannelSidebar.css';
 import ApiManager from '../ApiManager/ApiManager';
-import { Plus } from 'lucide-react'; // Using Lucide icon instead of image
+import { Plus, Youtube, Link, Sparkles, Loader2 } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -14,12 +14,10 @@ import { Button } from "@/components/ui/button";
 import { fetchChannels } from './ChannelSidebar';
 import { useDispatch } from 'react-redux';
 
-// https://www.youtube.com/c/BBCNews/videos
-// https://www.youtube.com/c/DawnNewsEnglish/videos
-
 export default function AddButtonForm() {
   const [channelUrl, setchannelUrl] = useState('');
   const [inProcess, setInProcess] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const dispatch = useDispatch();
 
   const handleSubmit = async (e) => {
@@ -41,40 +39,70 @@ export default function AddButtonForm() {
     setchannelUrl(event.target.value);
   };
 
-
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <section className="add-button-box p-2 cursor-pointer hover:var(--light-primary)  transition-colors">
-          <Plus size={24} className="text-gray-600" />
-        </section>
+        <div 
+          className="add-channel-card"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+          <div className="add-channel-content">
+            <div className="add-channel-icon">
+              <Plus size={18} className={`add-icon ${isHovered ? 'rotated' : ''}`} />
+            </div>
+            <div className="add-channel-text">
+              <span className="add-title">Add</span>
+              <span className="add-subtitle">Connect YouTube</span>
+            </div>
+          </div>
+          <div className="add-channel-glow"></div>
+        </div>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle>Add New Channel</DialogTitle>
+      <DialogContent className="modern-dialog">
+        <DialogHeader className="modern-dialog-header">
+          <div className="dialog-icon">
+            <Sparkles size={24} className="text-purple-500" />
+          </div>
+          <DialogTitle className="modern-dialog-title">Add New Channel</DialogTitle>
+          <p className="dialog-description">
+            Connect a YouTube channel to start getting AI-powered insights and summaries
+          </p>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
+            <label className="input-label">
+              <Link size={16} className="label-icon" />
+              YouTube Channel URL
+            </label>
             <Input
               name="URL"
-              placeholder="Enter Channel URL"
+              placeholder="https://www.youtube.com/c/ChannelName/videos"
               value={channelUrl}
               onChange={handleInputChange}
-              className="w-full"
+              className="modern-input"
               disabled={inProcess}
             />
+            <p className="input-hint">
+              Paste the complete YouTube channel URL here
+            </p>
           </div>
-          {/* <div className="space-y-2">
-            <Input
-              name="field2"
-              placeholder="Field 2"
-              value={formData.field2}
-              onChange={handleChange}
-              className="w-full"
-            />
-          </div> */}
-          <Button type="submit" className="w-full" disabled={inProcess}>
-            {inProcess ? 'Adding Channel...' : 'Add Channel'}
+          <Button 
+            type="submit" 
+            className="modern-submit-button" 
+            disabled={inProcess}
+          >
+            {inProcess ? (
+              <>
+                <Loader2 size={16} className="animate-spin" />
+                Adding Channel...
+              </>
+            ) : (
+              <>
+                <Plus size={16} />
+                Add Channel
+              </>
+            )}
           </Button>
         </form>
       </DialogContent>

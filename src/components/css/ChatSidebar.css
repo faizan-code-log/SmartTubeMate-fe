@@ -1,17 +1,34 @@
 .chat-sidebar{
-    flex: 1;
-    width: 80%;
-    background-color: var(--contrast-primary); /*rgb(208, 200, 172);rgba(222,216,196,255);*/
+    width: 300px; /* Fixed width instead of flex: 1 */
+    background: transparent;
     display: flex;
     flex-direction: column;
-    border-right: 2px solid var(--border-primary);
-    /* border-radius: 30px; */
     overflow-y: scroll;  /* Enables vertical scrolling */
     overflow-x: hidden;
     align-items: center;
-    
+    height: 100vh; /* Ensure full height */
+    backdrop-filter: blur(10px);
 
     /* Hide scrollbar for WebKit browsers (Chrome, Safari) */
     -webkit-overflow-scrolling: touch;  /* Smooth scrolling on iOS */
     scrollbar-width: none; /* For Firefox */
+}
+
+/* Custom scrollbar for webkit browsers */
+.chat-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.chat-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-sidebar::-webkit-scrollbar-thumb {
+    background: var(--gray-300);
+    border-radius: var(--radius-full);
+    transition: background var(--transition-fast);
+}
+
+.chat-sidebar:hover::-webkit-scrollbar-thumb {
+    background: var(--gray-400);
 }

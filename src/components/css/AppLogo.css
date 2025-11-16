@@ -1,0 +1,236 @@
+/* App Logo Styles */
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-primary);
+  user-select: none;
+}
+
+.logo-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-background {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+  animation: logoShine 3s ease-in-out infinite;
+}
+
+@keyframes logoShine {
+  0%, 100% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+}
+
+.youtube-icon {
+  color: white;
+  z-index: 2;
+  position: relative;
+}
+
+.logo-accent {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-yellow) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  border: 2px solid white;
+  animation: logoPulse 2s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.brain-icon {
+  color: white;
+  font-size: 10px;
+}
+
+.logo-sparkle {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  animation: logoFloat 2s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(180deg);
+  }
+}
+
+.sparkle-icon {
+  color: var(--accent-yellow);
+  filter: drop-shadow(0 0 4px rgba(234, 179, 8, 0.5));
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logo-title {
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.logo-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-600);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Size Variants */
+.logo-small .logo-background {
+  width: 28px;
+  height: 28px;
+}
+
+.logo-small .youtube-icon {
+  font-size: 14px;
+}
+
+.logo-small .logo-accent {
+  width: 12px;
+  height: 12px;
+  top: -3px;
+  right: -3px;
+}
+
+.logo-small .brain-icon {
+  font-size: 8px;
+}
+
+.logo-small .logo-title {
+  font-size: 14px;
+}
+
+.logo-small .logo-subtitle {
+  font-size: 10px;
+}
+
+.logo-large .logo-background {
+  width: 56px;
+  height: 56px;
+}
+
+.logo-large .youtube-icon {
+  font-size: 32px;
+}
+
+.logo-large .logo-accent {
+  width: 20px;
+  height: 20px;
+  top: -6px;
+  right: -6px;
+}
+
+.logo-large .brain-icon {
+  font-size: 14px;
+}
+
+.logo-large .logo-title {
+  font-size: 24px;
+}
+
+.logo-large .logo-subtitle {
+  font-size: 14px;
+}
+
+/* Variant Styles */
+.logo-minimal .logo-background {
+  background: var(--gray-800);
+}
+
+.logo-minimal .logo-title {
+  background: var(--gray-800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo-gradient .logo-background {
+  background: linear-gradient(135deg, var(--orange-color) 0%, var(--accent-purple) 100%);
+}
+
+.logo-gradient .logo-title {
+  background: linear-gradient(135deg, var(--orange-color) 0%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hover Effects */
+.app-logo:hover .logo-background {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-lg);
+}
+
+.app-logo:hover .logo-accent {
+  animation: logoPulse 0.5s ease-in-out infinite;
+}
+
+.app-logo:hover .logo-sparkle {
+  animation: logoFloat 0.5s ease-in-out infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .logo-text {
+    display: none;
+  }
+  
+  .app-logo {
+    gap: 0;
+  }
+}

@@ -1,92 +1,136 @@
 .yt-channel-box{
-    background-color: rgb(232,230,214);
-    height: 70px;
-    width: 100%;
-    padding: 4px;
-    display: flex;          /* Use Flexbox */
-    justify-content: space-between;
+    background: transparent;
+    height: 45px;
+    width: 45px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
     flex-direction: column;
-    align-items: center;     /* Align items vertically */
-    /* justify-content: start; */
-    box-sizing: border-box; /* Ensure padding and border are included in the total width */
-    overflow: hidden;
-    box-shadow: 0 1px 8px var(--border-primary);
+    align-items: center;
+    box-sizing: border-box;
+    box-shadow: var(--shadow-sm);
     z-index: 1;
     cursor: pointer;
+    margin: 0;
+    transition: all var(--transition-fast);
+    border: none;
+    border-radius: 50%;
+    backdrop-filter: blur(10px);
+    position: relative;
 }
+
 
 .channel-loading{
     cursor: progress;
 }
 
-/* .yt-channel-box:hover */
 .highlight{
-    background-color: var(--border-primary);
+    box-shadow: 0 0 0 2px var(--accent-blue);
+}
+
+/* Add hover effect */
+.yt-channel-box:hover {
+    transform: translateY(-1px) scale(1.05);
+    box-shadow: var(--shadow-md);
 }
 
 .icon{
     position: relative;
-    width: 40px;
-    height: 40px;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
-    border: 2px solid rgb(208, 200, 172);
+    border: 2px solid var(--gray-300);
     background-color: white;
-    /* margin: 2px; */
-    transition: width 1s ease, height 1s ease; /* Smooth transitions */
+    overflow: visible;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast);
 }
 
-.yt-channel-box:hover .icon{
-    width: 50px;
-    height: 50px;
+.yt-channel-box:hover .icon {
+    border-color: var(--accent-blue);
+    box-shadow: var(--shadow-md);
 }
 
-/* Expanded state */
+/* Expanded state - keep for loading state only */
 .expanded {
-    width: 50px;
-    height: 50px;
+    width: 100%;
+    height: 100%;
     z-index: 2;
+    border-color: var(--accent-green);
+    transform: scale(1.1);
 }
 
 /* Shrunk state */
 .shrunk {
-    width: 40px;
-    height: 40px;
+    width: 100%;
+    height: 100%;
 }
 
 .channel-name{
-    font-family: var(--font-primary);
-    font-size: 10px;
-    text-align: center;
+    display: none;
 }
 
-.account-pic-box{ 
-    align-self: flex-end; /* This will align the box to the bottom */
-    margin-top: auto; /* This pushes the box to the bottom */
-    height: auto; /* Allow the height to adjust naturally */
-    padding: 10px; 
-    background-color: var(--lighter-primary);
-    box-shadow: none;
-}
-
-.account-pic-box:hover{
-    background-color: var(--lighter-primary); /* Keep the original background color on hover */
-}
-
-.profile-pic{
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 2px solid rgb(208, 200, 172);
-    background-color: white;
-    margin: 2px;   
-}
 
 .yt-icon-pic{
-    display: inline;
+    display: block; /* Change from inline to block for better control */
     margin: 0 auto;
     /* padding: 1px; */
     height: 100%;
     width: 100%;
     border-radius: 50%;
-    z-index: -1;
+    object-fit: cover; /* Ensure image covers the circular area properly */
+    z-index: 1; /* Increase z-index to prevent hiding */
+    transition: all var(--transition-fast);
+}
+
+/* Fallback icon when image fails to load */
+.yt-icon-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    font-size: 14px;
+    background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
+    border-radius: 50%;
+    color: var(--gray-600);
+}
+
+.account-pic-box{ 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-sm);
+    margin: 0;
+    width: 42px;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.account-pic-box:hover{
+    background: rgba(255, 255, 255, 1);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.profile-pic{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--gray-300);
+    background-color: white;
+    margin: 0;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast);
+}
+
+.account-pic-box:hover .profile-pic {
+    border-color: var(--accent-blue);
+    box-shadow: var(--shadow-md);
 }
