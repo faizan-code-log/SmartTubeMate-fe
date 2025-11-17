@@ -41,16 +41,16 @@ function YouTubeVideoCarousel({ videos = sampleVideos }) {
   }
 
   return (
-    <div className="w-full overflow-x-auto h-[200px]">
-      <div className="flex space-x-4 p-4 min-w-max h-full">
+    <div className="video-carousel-container">
+      <div className="video-carousel-scroll">
         {videos.map((video) => (
           <div
             key={`${video.video_id}-${video.start}-${video.end}`}  // Unique key based on video_id, start, and end
-            className="w-[300px] h-[170px] flex-none h-full"
+            className="video-item"
             onMouseEnter={() => handleMouseEnter(video.video_id, video.start)}
             onMouseLeave={handleMouseLeave}
           >
-            <div className="relative aspect-video rounded-md overflow-hidden">
+            <div className="video-wrapper">
               <ReactPlayer
                 ref={(player) => (playerRefs.current[`${video.video_id}-${video.start}`] = player)}
                 url={`https://www.youtube.com/watch?v=${video.video_id}`}
@@ -71,44 +71,14 @@ function YouTubeVideoCarousel({ videos = sampleVideos }) {
                 }}
               />
               {hoveredVideo !== `${video.video_id}-${video.start}` && (
-                <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 text-white">
-                  <span className="text-sm font-medium text-center px-2">{video.title}</span>
+                <div className="video-overlay">
+                  <span className="video-title">{video.title}</span>
                 </div>
               )}
             </div>
           </div>
         ))}
       </div>
-      <style jsx>{`
-        /* Hide scrollbar by default */
-        .overflow-x-auto {
-            scrollbar-width: none; /* Firefox */
-        }
-        
-        .overflow-x-auto::-webkit-scrollbar {
-            display: none; /* Chrome, Safari, Opera */
-        }
-
-        /* Show scrollbar on hover */
-        .overflow-x-auto:hover::-webkit-scrollbar {
-            display: block; /* Show scrollbar on hover */
-            height: 6px;
-        }
-
-        .overflow-x-auto:hover::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 4px;
-        }
-
-        .overflow-x-auto:hover::-webkit-scrollbar-thumb {
-            background: #888;
-            border-radius: 4px;
-        }
-
-        .overflow-x-auto:hover::-webkit-scrollbar-thumb:hover {
-            background: #555;
-        }
-      `}</style>
     </div>
   );
 }

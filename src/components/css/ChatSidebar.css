@@ -3,32 +3,53 @@
     background: transparent;
     display: flex;
     flex-direction: column;
-    overflow-y: scroll;  /* Enables vertical scrolling */
+    overflow: hidden; /* Changed from overflow-y: scroll to overflow: hidden */
+    align-items: center;
+    height: 100%; /* Use parent container height */
+    max-height: calc(100vh - 60px); /* Account for wrapper padding-top */
+    backdrop-filter: blur(10px);
+    position: relative;
+    box-sizing: border-box;
+}
+
+.chat-sidebar-content {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow-y: auto; /* Enable scrolling for content only */
     overflow-x: hidden;
     align-items: center;
-    height: 100vh; /* Ensure full height */
-    backdrop-filter: blur(10px);
-
+    min-height: 0; /* Important for flex children to shrink */
+    padding-bottom: 8px; /* Add some padding at bottom */
     /* Hide scrollbar for WebKit browsers (Chrome, Safari) */
     -webkit-overflow-scrolling: touch;  /* Smooth scrolling on iOS */
     scrollbar-width: none; /* For Firefox */
 }
 
 /* Custom scrollbar for webkit browsers */
-.chat-sidebar::-webkit-scrollbar {
+.chat-sidebar-content::-webkit-scrollbar {
     width: 4px;
 }
 
-.chat-sidebar::-webkit-scrollbar-track {
+.chat-sidebar-content::-webkit-scrollbar-track {
     background: transparent;
 }
 
-.chat-sidebar::-webkit-scrollbar-thumb {
+.chat-sidebar-content::-webkit-scrollbar-thumb {
     background: var(--gray-300);
     border-radius: var(--radius-full);
     transition: background var(--transition-fast);
 }
 
-.chat-sidebar:hover::-webkit-scrollbar-thumb {
+.chat-sidebar-content:hover::-webkit-scrollbar-thumb {
     background: var(--gray-400);
+}
+
+.no-chats-message,
+.error-message {
+    padding: var(--space-lg, 20px);
+    text-align: center;
+    color: var(--gray-500, #6b7280);
+    font-size: 14px;
 }

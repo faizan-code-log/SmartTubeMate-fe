@@ -53,16 +53,87 @@ class ApiManager{
         const url = `${BASE_URL}/${ENDPOINTS.UPDATE_CHANNEL(channelId)}`;
         console.log("Update Channel, API call: " + url)
         try {
-            const response = await ApiMethods.get(url)
-            console.log("API reponse: " + JSON.stringify(response))
-            console.log(response)
-            if (response.status === 'Success') {
-                alert(response.message)
+            const fetchResponse = await fetch(url, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' },
+            });
+            
+            // Check if response is ok before parsing JSON
+            if (!fetchResponse.ok && fetchResponse.status !== 202) {
+                const errorText = await fetchResponse.text();
+                let errorData;
+                try {
+                    errorData = JSON.parse(errorText);
+                } catch {
+                    errorData = { detail: errorText || `HTTP ${fetchResponse.status}` };
+                }
+                throw new Error(errorData.detail || `HTTP ${fetchResponse.status}: ${fetchResponse.statusText}`);
+            }
+            
+            const response = await fetchResponse.json();
+            console.log("Update Channel API response:", {
+                status: fetchResponse.status,
+                response: JSON.stringify(response)
+            });
+            
+            // Check if it's the new background job API (status 202)
+            if (fetchResponse.status === 202 && response.status === 'accepted') {
+                // Validate required fields
+                if (!response.job_id) {
+                    throw new Error('Missing job_id in response');
+                }
+                
+                // Return job info for polling
+                return {
+                    jobId: response.job_id,
+                    channelId: response.channel_id || channelId,
+                    message: response.message || 'Channel update job started',
+                    statusEndpoint: response.status_endpoint || `jobs/${response.job_id}/status`
+                };
+            } 
+            // Legacy API response handling (for backward compatibility)
+            else if (response.status === 'Success') {
+                alert(response.message);
+                return { success: true, message: response.message };
             } else {
-                alert('Error:' + response.detail);
+                const errorMsg = response.detail || response.message || 'Unknown error';
+                alert('Error: ' + errorMsg);
+                return { success: false, error: errorMsg };
             }
         } catch (error) {
-            alert('Internal Server Error: ' + error);
+            console.error("Update Channel Error:", error);
+            const errorMsg = error.message || 'Internal Server Error';
+            alert('Failed to start channel update: ' + errorMsg);
+            return { success: false, error: errorMsg };
+        }
+    }
+
+    static getJobStatus = async (jobId) => {
+        const url = `${BASE_URL}/${ENDPOINTS.GET_JOB_STATUS(jobId)}`;
+        console.log("Get Job Status, API call: " + url);
+        try {
+            const fetchResponse = await fetch(url, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' },
+            });
+            
+            if (!fetchResponse.ok) {
+                const errorText = await fetchResponse.text();
+                let errorData;
+                try {
+                    errorData = JSON.parse(errorText);
+                } catch {
+                    errorData = { detail: errorText || `HTTP ${fetchResponse.status}` };
+                }
+                throw new Error(errorData.detail || `HTTP ${fetchResponse.status}: ${fetchResponse.statusText}`);
+            }
+            
+            const response = await fetchResponse.json();
+            console.log("Job Status API response:", JSON.stringify(response));
+            return response;
+        } catch (error) {
+            console.error("Get Job Status Error:", error);
+            throw error;
         }
     }
 

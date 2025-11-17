@@ -2,6 +2,7 @@ const ENDPOINTS = {
     ADD_CHANNEL: (channelUrl) => `add_channel?channel_url=${channelUrl}`,
     GET_CHANNELS_LIST: () => 'load_channels',
     UPDATE_CHANNEL: (channelId) => `channels/${channelId}/update_channel`,
+    GET_JOB_STATUS: (jobId) => `jobs/${jobId}/status`,
     LOAD_A_CHANNEL: (channelId) => `load_channel?channel_id=${channelId}`,
     GET_CHANNEL_CHATS: (channelId) => `channels/${channelId}/chats`,
     ADD_NEW_CHAT: (channelId) => `channels/${channelId}/add_chat`,

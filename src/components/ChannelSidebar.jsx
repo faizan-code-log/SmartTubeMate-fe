@@ -1,11 +1,10 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import './css/ChannelSidebar.css';
 import YtChannelBox from "./YtChannelBox";
 import AddButtonForm from "./AddButtonForm";
 import ApiManager from "../ApiManager/ApiManager";
-import CircularLoader from "./loader";
-import { setSelectedChannel } from "../reducer/selectedChannelSlice";
+import CircularLoader from "./Loader";
 import { setLoadedChannelsData } from "../reducer/channelsDataSlice";
 import { Search } from 'lucide-react';
 
@@ -46,19 +45,19 @@ const ChannelSidebar = () => {
     }, [channels, channelOrder.length]);
     
     // Reorder channels based on channelOrder state
-    const getOrderedChannels = () => {
+    const orderedChannels = useMemo(() => {
         if (channelOrder.length === 0) return [];
-        
-        // Map channel IDs to actual channel objects
-        const orderedChannels = channelOrder
+
+        return channelOrder
             .map(id => channels.find(ch => ch.id === id))
-            .filter(ch => ch !== undefined); // Filter out any undefined channels
-        
-        return orderedChannels;
-    };
+            .filter(Boolean);
+    }, [channelOrder, channels]);
     
     // Get display channels (limited to max displayable)
-    const displayChannels = getOrderedChannels().slice(0, maxDisplayChannels);
+    const displayChannels = useMemo(
+        () => orderedChannels.slice(0, maxDisplayChannels),
+        [orderedChannels]
+    );
     
     // Function to move selected channel to top
     const moveChannelToTop = (channelId) => {
@@ -74,23 +73,30 @@ const ChannelSidebar = () => {
         });
     };
 
+    const initialFetchRef = useRef(false);
     useEffect(() => {
-        console.log("In useEffect");
+        if (initialFetchRef.current) {
+            return;
+        }
+        initialFetchRef.current = true;
         setLoading(true);
         fetchChannels(dispatch).finally(() => setLoading(false));
     }, [dispatch]);
 
-    // to update selected Channel as first on change of channels
+    // Automatically load the first channel once after channels are fetched
+    const hasAutoLoadedRef = useRef(false);
     useEffect(() => {
-        if (displayChannels.length > 0) {
-            console.log("First channel in list Id: " + displayChannels[0].id);
-            dispatch(setSelectedChannel(displayChannels[0].id));
-            // Load latest chat for the first channel
-            if (firstChannelRef.current) {
-                firstChannelRef.current.loadChannelData(); 
-            }
+        if (
+            hasAutoLoadedRef.current ||
+            displayChannels.length === 0 ||
+            !firstChannelRef.current
+        ) {
+            return;
         }
-    }, [displayChannels, dispatch]);
+
+        hasAutoLoadedRef.current = true;
+        firstChannelRef.current.loadChannelData();
+    }, [displayChannels.length]);
 
     return (
         <div className='channel-sidebar'>

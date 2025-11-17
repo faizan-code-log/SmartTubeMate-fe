@@ -1,4 +1,4 @@
-import React, {useState, useEffect, forwardRef, useImperativeHandle} from "react";
+import React, {useState, useEffect, forwardRef, useImperativeHandle, useRef} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { chatsbeforeLoad, chatsLoadFailed, chatsLoadSuccess, ObjbeforeLoad, ObjLoadFailed, ObjLoadSuccess } 
 from "../reducer/channelLoadStatusSlice";
@@ -34,19 +34,108 @@ const YtChannelBox = forwardRef(({imgSrc, channelId, chnlName, onChannelSelect},
     const dispatch = useDispatch();
     const [channelUpdating, setChannelUpdating] = useState(false);
     const selectedChannel = useSelector((state) => state.selectedChannel.channelId);
+    const pollingTimeoutRef = useRef(null);
 
     const updateChannelData = async () => {
         setChannelUpdating(true);
         try {
             console.log(`Reloading data for channel ID: ${channelId}`);
-            await ApiManager.updateChannel(channelId)
-            // await new Promise(resolve => setTimeout(resolve, 9000));
-            setChannelUpdating(false);
+            const result = await ApiManager.updateChannel(channelId);
+            
+            // Check if it's a background job (new API)
+            if (result && result.jobId) {
+                console.log(`Background job started: ${result.jobId}`);
+                // Show initial notification that job started
+                console.log(`Channel update job started. Job ID: ${result.jobId}`);
+                // Start polling for job status (don't set updating to false - keep spinner running)
+                pollJobStatus(result.jobId);
+            } 
+            // Legacy API - already handled in ApiManager with alert
+            else if (result && result.success) {
+                setChannelUpdating(false);
+            } else {
+                setChannelUpdating(false);
+            }
         } catch (error) {
             console.error("Error reloading channel:", error);
-        } finally {
             setChannelUpdating(false);
+            alert('Failed to start channel update: ' + error.message);
         }
+    };
+
+    const pollJobStatus = async (jobId) => {
+        const maxTime = 30 * 60 * 1000; // Maximum 30 minutes total
+        const startTime = Date.now();
+        let attempts = 0;
+        
+        // Exponential backoff: start at 5s, increase gradually up to 30s max
+        const getPollInterval = (attempt) => {
+            const baseInterval = 5000; // 5 seconds
+            const maxInterval = 30000; // 30 seconds max
+            // Exponential backoff: 5s, 7s, 10s, 15s, 20s, 25s, 30s, then stay at 30s
+            const interval = Math.min(baseInterval * Math.pow(1.5, Math.min(attempt, 5)), maxInterval);
+            return Math.round(interval);
+        };
+
+        const poll = async () => {
+            try {
+                attempts++;
+                const elapsed = Date.now() - startTime;
+                
+                // Check if we've exceeded max time (30 minutes)
+                if (elapsed >= maxTime) {
+                    setChannelUpdating(false);
+                    alert('Channel update is taking longer than expected. The job may still be running in the background.');
+                    pollingTimeoutRef.current = null;
+                    return;
+                }
+                
+                const statusResponse = await ApiManager.getJobStatus(jobId);
+                
+                console.log(`Job ${jobId} status (attempt ${attempts}, ${Math.round(elapsed/1000)}s elapsed):`, statusResponse);
+                
+                // Check job status - adjust these based on your backend's actual response format
+                const jobStatus = statusResponse.status || statusResponse.job_status;
+                const isComplete = jobStatus === 'completed' || jobStatus === 'success' || jobStatus === 'done';
+                const isFailed = jobStatus === 'failed' || jobStatus === 'error';
+                
+                if (isComplete) {
+                    setChannelUpdating(false);
+                    const message = statusResponse.message || 'Channel updated successfully!';
+                    alert(message);
+                    pollingTimeoutRef.current = null;
+                    return; // Stop polling
+                } else if (isFailed) {
+                    setChannelUpdating(false);
+                    const errorMsg = statusResponse.message || statusResponse.error || 'Channel update failed';
+                    alert('Channel update failed: ' + errorMsg);
+                    pollingTimeoutRef.current = null;
+                    return; // Stop polling
+                } else {
+                    // Job still in progress (pending, running, etc.)
+                    // Calculate next poll interval with exponential backoff
+                    const nextInterval = getPollInterval(attempts);
+                    console.log(`Job ${jobId} still in progress. Next poll in ${nextInterval/1000}s`);
+                    pollingTimeoutRef.current = setTimeout(poll, nextInterval);
+                }
+            } catch (error) {
+                console.error(`Error polling job status for ${jobId}:`, error);
+                // On error, retry with exponential backoff but limit retries
+                if (attempts < 20) {
+                    const nextInterval = getPollInterval(attempts);
+                    pollingTimeoutRef.current = setTimeout(poll, nextInterval);
+                } else {
+                    setChannelUpdating(false);
+                    alert('Error checking update status after multiple attempts. The update may still be in progress.');
+                    pollingTimeoutRef.current = null;
+                }
+            }
+        };
+
+        // Start polling after initial delay
+        const initialInterval = getPollInterval(0);
+        console.log(`Starting job status polling for ${jobId}. Initial interval: ${initialInterval/1000}s`);
+        pollingTimeoutRef.current = setTimeout(poll, initialInterval);
     };
 
     const loadChannelObjInBot = async () => {
@@ -63,12 +152,36 @@ const YtChannelBox = forwardRef(({imgSrc, channelId, chnlName, onChannelSelect},
 
     const loadChannelChats = async () => {
         dispatch(chatsbeforeLoad());
-        const chats = await ApiManager.getChannelChats(channelId);
-        if(chats){
+        let chats = await ApiManager.getChannelChats(channelId);
+        
+        if (Array.isArray(chats)) {
+            // If no chats exist, create a new chat automatically
+            if (chats.length === 0) {
+                console.log(`No chats found for channel ${channelId}. Creating a new chat...`);
+                try {
+                    const createResult = await ApiManager.addNewChat(channelId);
+                    if (createResult) {
+                        // Reload chats after creating
+                        chats = await ApiManager.getChannelChats(channelId);
+                        console.log(`New chat created. Reloaded chats:`, chats);
+                    } else {
+                        console.error("Failed to create new chat");
+                        dispatch(chatsLoadFailed());
+                        return null;
+                    }
+                } catch (error) {
+                    console.error("Error creating new chat:", error);
+                    dispatch(chatsLoadFailed());
+                    return null;
+                }
+            }
+            
             dispatch(setCurrentChannelChats(chats));
             dispatch(chatsLoadSuccess());
-        }else{
+            return chats;
+        } else {
             dispatch(chatsLoadFailed());
+            return null;
         }
     }
 
@@ -87,16 +200,20 @@ const YtChannelBox = forwardRef(({imgSrc, channelId, chnlName, onChannelSelect},
         dispatch(setSelectedChannel(channelId));
         
         // Load channel chats and bot data
-        await loadChannelChats();
+        const chats = await loadChannelChats();
         await loadChannelObjInBot();
         
         // Load the latest chat conversation if available
-        await loadLatestChatConversation();
+        await loadLatestChatConversation(chats);
     }
 
-    const loadLatestChatConversation = async () => {
+    const loadLatestChatConversation = async (cachedChats) => {
         try {
-            const chats = await ApiManager.getChannelChats(channelId);
+            if (!Array.isArray(cachedChats)) {
+                return;
+            }
+
+            const chats = cachedChats;
             if (chats && chats.length > 0) {
                 // Get the latest chat (assuming it's the first one or most recent)
                 const latestChat = chats[0];
@@ -118,7 +235,7 @@ const YtChannelBox = forwardRef(({imgSrc, channelId, chnlName, onChannelSelect},
         loadChannelData, loadChannelChats
     }));
     
-    // Cleanup tooltips on unmount
+    // Cleanup tooltips and polling on unmount
     useEffect(() => {
         return () => {
             // Remove any lingering tooltips when component unmounts
@@ -128,6 +245,11 @@ const YtChannelBox = forwardRef(({imgSrc, channelId, chnlName, onChannelSelect},
                     document.body.removeChild(tooltip);
                 }
             });
+            // Clear polling timeout if component unmounts
+            if (pollingTimeoutRef.current) {
+                clearTimeout(pollingTimeoutRef.current);
+                pollingTimeoutRef.current = null;
+            }
         };
     }, []);
     
@@ -181,7 +303,10 @@ const YtChannelBox = forwardRef(({imgSrc, channelId, chnlName, onChannelSelect},
             <Icon isloading={channelUpdating} setIsloading={setChannelUpdating} imgSrc={imgSrc} />
             <div className="channel-name">{chnlName}</div>
             <button
-                onClick={updateChannelData}
+                onClick={(e) => {
+                    e.stopPropagation(); // Prevent triggering parent's onClick
+                    updateChannelData();
+                }}
                 className="absolute -top-2 -right-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hidden group-hover:flex items-center justify-center w-6 h-6 border-2 border-white hover:from-blue-600 hover:to-purple-700 transform hover:scale-110"
                 aria-label="Reload Channel"
             >
