@@ -69,8 +69,8 @@ export default function AddButtonForm() {
             Connect a YouTube channel to start getting AI-powered insights and summaries
           </p>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="space-y-2">
+        <form onSubmit={handleSubmit} className="add-channel-form">
+          <div className="input-group">
             <label className="input-label">
               <Link size={16} className="label-icon" />
               YouTube Channel URL

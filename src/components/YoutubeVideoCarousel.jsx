@@ -9,12 +9,47 @@ const sampleVideos = [
 
 function YouTubeVideoCarousel({ videos = sampleVideos }) {
   const [hoveredVideo, setHoveredVideo] = useState(null);
+  const [isScrollbarHovered, setIsScrollbarHovered] = useState(false);
   const playerRefs = useRef({});
+  const containerRef = useRef(null);
 
   useEffect(() => {
     const handleMouseLeave = () => setHoveredVideo(null);
     document.addEventListener('mouseleave', handleMouseLeave);
     return () => document.removeEventListener('mouseleave', handleMouseLeave);
+  }, []);
+
+  // Detect scrollbar hover
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const handleMouseMove = (e) => {
+      const rect = container.getBoundingClientRect();
+      const mouseY = e.clientY - rect.top;
+      const containerHeight = rect.height;
+      const scrollbarHeight = 8; // Scrollbar height
+      const threshold = 10; // Extra threshold for easier detection
+      
+      // Check if mouse is near the bottom where scrollbar is
+      if (mouseY >= containerHeight - scrollbarHeight - threshold && mouseY <= containerHeight) {
+        setIsScrollbarHovered(true);
+      } else {
+        setIsScrollbarHovered(false);
+      }
+    };
+
+    const handleMouseLeave = () => {
+      setIsScrollbarHovered(false);
+    };
+
+    container.addEventListener('mousemove', handleMouseMove);
+    container.addEventListener('mouseleave', handleMouseLeave);
+
+    return () => {
+      container.removeEventListener('mousemove', handleMouseMove);
+      container.removeEventListener('mouseleave', handleMouseLeave);
+    };
   }, []);
 
   const handleMouseEnter = (videoId, startTime) => {
@@ -41,7 +76,10 @@ function YouTubeVideoCarousel({ videos = sampleVideos }) {
   }
 
   return (
-    <div className="video-carousel-container">
+    <div 
+      ref={containerRef}
+      className={`video-carousel-container ${isScrollbarHovered ? 'scrollbar-hovered' : ''}`}
+    >
       <div className="video-carousel-scroll">
         {videos.map((video) => (
           <div

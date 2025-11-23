@@ -10,6 +10,90 @@
     backdrop-filter: blur(10px);
     position: relative;
     box-sizing: border-box;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mobile Close Button */
+.chat-sidebar-mobile-close {
+    position: absolute;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1.5px solid var(--gray-200);
+    border-radius: 8px;
+    display: none; /* Hidden by default, shown on mobile */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1001;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--gray-700);
+    padding: 0;
+}
+
+.chat-sidebar-mobile-close:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-300);
+    color: var(--gray-900);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: scale(1.05);
+}
+
+.chat-sidebar-mobile-close:active {
+    transform: scale(0.95);
+}
+
+.night-mode .chat-sidebar-mobile-close {
+    background: rgba(31, 41, 55, 0.95);
+    border-color: rgba(75, 85, 99, 0.5);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.night-mode .chat-sidebar-mobile-close:hover {
+    background: rgb(55, 65, 81);
+    border-color: rgba(107, 114, 128, 0.8);
+    color: white;
+}
+
+/* Chat sidebar toggle button - top right corner */
+.chat-sidebar-toggle-top {
+    position: absolute;
+    top: calc(60px + var(--space-sm));
+    right: var(--space-sm);
+    width: 24px;
+    height: 24px;
+    background: white;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--gray-700);
+    padding: 0;
+}
+
+.chat-sidebar-toggle-top:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-300);
+    color: var(--gray-900);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: scale(1.05);
+}
+
+.chat-sidebar-toggle-top:active {
+    transform: scale(0.95);
+}
+
+.chat-sidebar-toggle-top svg {
+    width: 16px;
+    height: 16px;
 }
 
 .chat-sidebar-content {
@@ -19,12 +103,12 @@
     width: 100%;
     overflow-y: auto; /* Enable scrolling for content only */
     overflow-x: hidden;
-    align-items: center;
+    align-items: stretch; /* Changed from center to stretch for full width */
     min-height: 0; /* Important for flex children to shrink */
     padding-bottom: 8px; /* Add some padding at bottom */
     /* Hide scrollbar for WebKit browsers (Chrome, Safari) */
     -webkit-overflow-scrolling: touch;  /* Smooth scrolling on iOS */
-    scrollbar-width: none; /* For Firefox */
+    scrollbar-width: thin; /* Changed from none to thin for Firefox */
 }
 
 /* Custom scrollbar for webkit browsers */
@@ -52,4 +136,18 @@
     text-align: center;
     color: var(--gray-500, #6b7280);
     font-size: 14px;
+}
+
+/* Night Mode Styles for Chat Sidebar */
+.night-mode .chat-sidebar-content::-webkit-scrollbar-thumb {
+    background: var(--gray-600);
+}
+
+.night-mode .chat-sidebar-content:hover::-webkit-scrollbar-thumb {
+    background: var(--gray-500);
+}
+
+.night-mode .no-chats-message,
+.night-mode .error-message {
+    color: var(--gray-400);
 }

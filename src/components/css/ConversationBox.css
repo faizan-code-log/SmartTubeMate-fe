@@ -5,9 +5,13 @@
     gap: var(--space-lg);
     width: 100%;
     padding: var(--space-xl) 8%;
+    padding-top: calc(var(--space-xl) + 60px); /* Add padding-top to prevent header overlap (60px header height) */
+    padding-bottom: calc(var(--space-xl) + 80px); /* Add padding-bottom for query box */
     overflow-x: hidden;
     overflow-y: auto;
     background: linear-gradient(180deg, var(--light-primary) 0%, var(--contrast-primary) 100%);
+    height: 100%;
+    box-sizing: border-box;
 }
 
 .conversation-box::-webkit-scrollbar{
@@ -49,10 +53,28 @@
 
 .message.left {
     justify-content: flex-start;
+    align-items: flex-start;
+    gap: var(--space-sm);
 }
 
 .message.right {
     justify-content: flex-end;
+    align-items: flex-end;
+}
+
+/* AI Message Icon */
+.ai-message-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--gray-800);
+    border-radius: 50%;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+    margin-top: 4px;
 }
 
 .message-box {
@@ -74,7 +96,7 @@
 }
 
 .message.right .message-box {
-    background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+    background: var(--gray-800);
     color: white;
     border-bottom-right-radius: var(--radius-sm);
 }
@@ -86,20 +108,6 @@
     border-bottom-left-radius: var(--radius-sm);
 }
 
-.message.left .message-box::before {
-    content: ''; 
-    display: inline-block;
-    width: 24px; 
-    height: 24px;
-    background-image: url('../../assets/news-icon.svg'); 
-    background-size: cover; 
-    background-position: center; 
-    border-radius: 50%; 
-    margin-right: var(--space-md);
-    vertical-align: middle;
-    box-shadow: var(--shadow-sm);
-    border: 2px solid white;
-}
 
 /* Empty state styling */
 .conversation-box > div:only-child {
@@ -247,22 +255,42 @@
 .video-carousel-container::-webkit-scrollbar-track {
     background: rgba(0, 0, 0, 0.05);
     border-radius: 4px;
+    transition: background 0.2s;
 }
 
 .video-carousel-container::-webkit-scrollbar-thumb {
     background: rgba(0, 0, 0, 0.3);
     border-radius: 4px;
-    transition: background 0.2s;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Theme color on hover - matching New Chat button gradient */
+.video-carousel-container:hover::-webkit-scrollbar-track,
+.video-carousel-container.scrollbar-hovered::-webkit-scrollbar-track {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.video-carousel-container:hover::-webkit-scrollbar-thumb,
+.video-carousel-container.scrollbar-hovered::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 0 4px rgba(102, 126, 234, 0.4);
 }
 
 .video-carousel-container::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 0, 0, 0.5);
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%) !important;
+    box-shadow: 0 0 6px rgba(102, 126, 234, 0.6) !important;
 }
 
-/* Firefox scrollbar */
+/* Firefox scrollbar - theme color on hover (matching New Chat button) */
 .video-carousel-container {
     scrollbar-width: thin;
     scrollbar-color: rgba(0, 0, 0, 0.3) rgba(0, 0, 0, 0.05);
+    transition: scrollbar-color 0.3s ease;
+}
+
+.video-carousel-container:hover,
+.video-carousel-container.scrollbar-hovered {
+    scrollbar-color: #667eea rgba(102, 126, 234, 0.1);
 }
 
 /* Video carousel scroll container */
@@ -315,6 +343,35 @@
     text-align: center;
     padding: var(--space-sm);
     line-height: 1.4;
+}
+
+/* Night Mode Styles for Conversation Box */
+.night-mode .conversation-box {
+    background: linear-gradient(180deg, var(--light-primary) 0%, var(--contrast-primary) 100%);
+}
+
+.night-mode .message.left .message-box {
+    background: rgb(31, 41, 55);
+    color: rgba(255, 255, 255, 0.95);
+    border-color: rgba(75, 85, 99, 0.5);
+}
+
+.night-mode .message.right .message-box {
+    background: rgb(55, 65, 81);
+    color: white;
+}
+
+.night-mode .ai-message-icon {
+    background: rgb(55, 65, 81);
+    color: white;
+}
+
+.night-mode .conversation-box::-webkit-scrollbar-thumb {
+    background: var(--gray-600);
+}
+
+.night-mode .conversation-box::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-500);
 }
 
 

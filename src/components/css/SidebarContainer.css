@@ -11,7 +11,7 @@
 }
 
 .sidebar-container:hover{
-    border-color: var(--accent-blue);
+    border-color: var(--gray-800);
 }
 
 /* Chat sidebar wrapper */
@@ -22,14 +22,86 @@
     background: linear-gradient(180deg, var(--contrast-primary) 0%, var(--light-primary) 100%);
     border-right: 1px solid var(--gray-200);
     backdrop-filter: blur(10px);
-    overflow: hidden;
+    overflow: visible; /* Allow toggle button to be visible */
     box-sizing: border-box; /* Ensure padding is included in height calculation */
+    position: relative;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 300px;
 }
 
-/* Responsive design for smaller screens */
-@media (max-width: 768px) {
-    .sidebar-container {
-        width: 100%;
-        flex-direction: column;
-    }
+/* Chat sidebar toggle button - top right corner of wrapper */
+.chat-sidebar-toggle-top {
+    position: absolute;
+    top: calc(60px + var(--space-sm));
+    right: var(--space-sm);
+    width: 24px;
+    height: 24px;
+    background: white;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--gray-700);
+    padding: 0;
+}
+
+.chat-sidebar-toggle-top:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-300);
+    color: var(--gray-900);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: scale(1.05);
+}
+
+.chat-sidebar-toggle-top:active {
+    transform: scale(0.95);
+}
+
+.chat-sidebar-toggle-top svg {
+    width: 16px;
+    height: 16px;
+}
+
+.chat-sidebar-wrapper.closed {
+    width: 0;
+    border-right: none;
+}
+
+.chat-sidebar-wrapper.closed .chat-sidebar {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Responsive design - handled in Responsive.css */
+
+/* Night Mode Styles for Sidebar Container */
+.night-mode .sidebar-container {
+    background: linear-gradient(180deg, var(--lighter-primary) 0%, var(--contrast-primary) 100%);
+    border-right-color: var(--gray-700);
+}
+
+.night-mode .sidebar-container:hover {
+    border-color: var(--gray-600);
+}
+
+.night-mode .chat-sidebar-wrapper {
+    background: linear-gradient(180deg, var(--contrast-primary) 0%, var(--light-primary) 100%);
+    border-right-color: var(--gray-700);
+}
+
+.night-mode .chat-sidebar-toggle-top {
+    background: rgb(31, 41, 55);
+    border-color: rgba(75, 85, 99, 0.5);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.night-mode .chat-sidebar-toggle-top:hover {
+    background: rgb(55, 65, 81);
+    border-color: rgba(107, 114, 128, 0.8);
+    color: white;
 }

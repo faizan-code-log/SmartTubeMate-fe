@@ -5,8 +5,10 @@
     box-sizing: border-box;
     background-color: var(--light-primary);
     overflow-x: hidden;
-    overflow-y: auto;
+    overflow-y: hidden; /* Prevent double scrollbar */
     min-width: 0; /* Allow flex item to shrink below content size */
+    height: 100vh; /* Full viewport height */
+    position: relative;
 }
 
 .header {
@@ -59,44 +61,88 @@
 
 .conversation-box{
   flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 100px; /* Space for fixed query box */
 }
 
 .query-box {
-  margin: var(--space-xl) var(--space-2xl);
-  height: 56px;
-  min-width: 400px;
+  position: fixed;
+  bottom: var(--space-lg);
+  left: calc(90px + var(--chat-sidebar-width, 300px) + var(--space-lg));
+  right: var(--space-lg);
+  height: 64px;
+  max-width: 1000px;
+  margin: 0 auto;
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  transition: all var(--transition-normal);
-  border: 1px solid var(--gray-200);
-  border-radius: var(--radius-xl);
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(20px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1.5px solid rgba(229, 231, 235, 0.5);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.3); /* Semi-transparent white */
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
   box-sizing: border-box;
-  box-shadow: var(--shadow-lg);
-  position: relative;
+  box-shadow: 
+    0 8px 16px -4px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+  z-index: 100;
   overflow: hidden;
 }
 
-.query-box:focus-within {
-  border-color: var(--accent-blue);
-  box-shadow: var(--shadow-xl), 0 0 0 3px rgba(59, 130, 246, 0.1);
+/* Responsive adjustments for query box - handled in Responsive.css */
+
+.query-box:hover {
+  border-color: rgba(229, 231, 235, 0.7);
+  box-shadow: 
+    0 12px 24px -4px rgba(0, 0, 0, 0.12),
+    0 6px 8px -2px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
   transform: translateY(-2px);
 }
 
+.query-box:focus-within {
+  border-color: var(--gray-800);
+  box-shadow: 
+    0 16px 32px -8px rgba(0, 0, 0, 0.15),
+    0 8px 12px -4px rgba(0, 0, 0, 0.08),
+    0 0 0 4px rgba(31, 41, 55, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  transform: translateY(-3px);
+}
+
 .news-icon {
-  padding: var(--space-md) var(--space-lg);
-  padding-right: var(--space-xl);
-  width: 32px; 
-  height: 32px;
-  opacity: 0.7;
-  transition: opacity var(--transition-fast);
+  margin-left: var(--space-lg);
+  margin-right: var(--space-md);
+  color: var(--gray-700) !important;
+  opacity: 1 !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+  stroke-width: 2;
+  stroke: currentColor;
+  fill: none;
+  visibility: visible;
+}
+
+.query-box:hover .news-icon {
+  color: var(--gray-700);
+  opacity: 1;
+  transform: scale(1.1);
 }
 
 .query-box:focus-within .news-icon {
+  color: var(--gray-800);
   opacity: 1;
+  transform: scale(1.15);
 }
 
 .query-form{
@@ -125,7 +171,8 @@
 }
 
 .submit-button {
-  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  background: var(--gray-800);
+  color: white;
   border: none;
   border-radius: var(--radius-lg);
   padding: var(--space-sm) var(--space-md);
@@ -139,16 +186,78 @@
 }
 
 .submit-button:hover {
+  background: var(--gray-900);
   transform: translateY(-1px);
   box-shadow: var(--shadow-lg);
 }
 
 .submit-button:active {
+  background: var(--gray-700);
   transform: translateY(0);
 }
 
 .submit-icon {
   width: 20px; 
   height: 20px;
-  filter: brightness(0) invert(1);
+  color: white;
+  stroke-width: 2.5;
+}
+
+/* Night Mode Styles for Chat Layout */
+.night-mode .chat-layout {
+  background-color: var(--light-primary);
+}
+
+.night-mode .query-box {
+  background: rgba(31, 41, 55, 0.4);
+  border-color: rgba(75, 85, 99, 0.6);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+}
+
+.night-mode .query-box:hover {
+  border-color: rgba(107, 114, 128, 0.7);
+  background: rgba(31, 41, 55, 0.5);
+}
+
+.night-mode .query-box:focus-within {
+  border-color: rgba(107, 114, 128, 0.8);
+  background: rgba(31, 41, 55, 0.6);
+}
+
+.night-mode .query-input {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.night-mode .query-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.night-mode .news-icon {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.night-mode .query-box:hover .news-icon {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.night-mode .query-box:focus-within .news-icon {
+  color: white !important;
+}
+
+.night-mode .submit-button {
+  background: rgb(55, 65, 81);
+  color: white;
+}
+
+.night-mode .submit-button:hover {
+  background: rgb(75, 85, 99);
+}
+
+.night-mode .submit-button:active {
+  background: rgb(55, 65, 81);
+}
+
+.night-mode .submit-icon {
+  color: white;
 }

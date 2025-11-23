@@ -25,7 +25,7 @@
 }
 
 .highlight{
-    box-shadow: 0 0 0 2px var(--accent-blue);
+    box-shadow: 0 0 0 2px var(--gray-800);
 }
 
 /* Add hover effect */
@@ -47,7 +47,7 @@
 }
 
 .yt-channel-box:hover .icon {
-    border-color: var(--accent-blue);
+    border-color: var(--gray-800);
     box-shadow: var(--shadow-md);
 }
 
@@ -119,18 +119,123 @@
     transform: translateY(-1px);
 }
 
-.profile-pic{
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: 2px solid var(--gray-300);
-    background-color: white;
-    margin: 0;
-    box-shadow: var(--shadow-sm);
-    transition: all var(--transition-fast);
+/* Night Mode Styles for Account Pic Box */
+.night-mode .account-pic-box {
+    background: linear-gradient(135deg, rgba(31, 41, 55, 0.95) 0%, rgba(17, 24, 39, 0.96) 50%, rgba(31, 41, 55, 0.95) 100%);
+    border: 1px solid rgba(75, 85, 99, 0.5);
+    backdrop-filter: blur(20px);
 }
 
-.account-pic-box:hover .profile-pic {
-    border-color: var(--accent-blue);
+.night-mode .account-pic-box:hover {
+    background: linear-gradient(135deg, rgba(31, 41, 55, 1) 0%, rgba(17, 24, 39, 1) 50%, rgba(31, 41, 55, 1) 100%);
     box-shadow: var(--shadow-md);
+}
+
+.profile-icon {
+    color: var(--gray-600);
+    transition: all var(--transition-fast);
+    background: white;
+    border-radius: 50%;
+    padding: 6px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.account-pic-box:hover .profile-icon {
+    color: var(--gray-800);
+    box-shadow: var(--shadow-md);
+}
+
+/* Channel Sync Button - Matching Logo Theme */
+.channel-sync-button {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--gray-800);
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    z-index: 10;
+}
+
+.yt-channel-box:hover .channel-sync-button {
+    display: flex;
+}
+
+.channel-sync-button:hover {
+    background: var(--gray-900);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.channel-sync-button:active {
+    transform: scale(1.05);
+    background: var(--gray-700);
+}
+
+.sync-icon {
+    color: white;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Night Mode Styles for Channel Box */
+.night-mode .yt-channel-box:hover .icon {
+    border-color: var(--gray-600);
+}
+
+.night-mode .icon {
+    background-color: rgb(31, 41, 55);
+    border-color: rgba(75, 85, 99, 0.5);
+}
+
+.night-mode .channel-sync-button {
+    background: rgb(55, 65, 81);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.night-mode .channel-sync-button:hover {
+    background: rgb(75, 85, 99);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.night-mode .sync-icon {
+    color: white;
+}
+
+.night-mode .highlight {
+    box-shadow: 0 0 0 2px var(--gray-600);
+}
+
+/* Night Mode Styles for Profile Icon */
+.night-mode .profile-icon {
+    color: rgba(17, 24, 39, 0.9);
+    stroke-width: 2.5;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.night-mode .account-pic-box:hover .profile-icon {
+    color: rgba(17, 24, 39, 1);
+    background: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }

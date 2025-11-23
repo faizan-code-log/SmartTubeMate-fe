@@ -1,43 +1,50 @@
-/* Modern Search Bar Styles */
+/* Modern Search Bar Styles - Enhanced with rounded edges */
 .search-bar-container {
-  padding: var(--space-md);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.9) 100%);
-  border-bottom: 1px solid var(--gray-200);
+  padding: 12px;
+  background: transparent; /* Match chat sidebar background */
   backdrop-filter: blur(10px);
   position: relative;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .search-input-wrapper {
   position: relative;
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
   border: 2px solid var(--gray-200);
-  border-radius: var(--radius-xl);
-  padding: var(--space-sm) var(--space-md);
-  transition: all var(--transition-normal);
-  box-shadow: var(--shadow-sm);
+  border-radius: 8px; /* Rounded edges like global search bar */
+  padding: 8px 12px;
+  transition: all var(--transition-fast);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .search-input-wrapper:hover {
   border-color: var(--gray-300);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  background: white;
 }
 
 .search-input-wrapper.focused {
-  border-color: var(--accent-blue);
-  box-shadow: var(--shadow-lg), 0 0 0 3px rgba(59, 130, 246, 0.1);
+  border-color: var(--gray-800);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: white;
   transform: translateY(-1px);
 }
 
 .search-icon {
   color: var(--gray-400);
-  margin-right: var(--space-sm);
+  margin-right: 8px;
+  flex-shrink: 0;
   transition: color var(--transition-fast);
 }
 
 .search-input-wrapper.focused .search-icon {
-  color: var(--accent-blue);
+  color: var(--gray-800);
 }
 
 .search-input {
@@ -45,10 +52,11 @@
   border: none;
   outline: none;
   background: transparent;
-  font-size: 15px;
+  font-size: 14px;
   font-family: var(--font-primary);
   color: var(--gray-800);
-  font-weight: 500;
+  font-weight: 400;
+  padding: 0;
 }
 
 .search-input::placeholder {
@@ -61,19 +69,19 @@
   border: none;
   color: var(--gray-400);
   cursor: pointer;
-  padding: var(--space-xs);
-  border-radius: var(--radius-sm);
+  padding: 4px;
+  border-radius: 4px;
   transition: all var(--transition-fast);
-  margin-right: var(--space-sm);
+  margin-right: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .clear-button:hover {
   color: var(--gray-600);
   background: var(--gray-100);
-  transform: scale(1.1);
 }
 
 .filter-button {
@@ -81,28 +89,30 @@
   border: none;
   color: var(--gray-400);
   cursor: pointer;
-  padding: var(--space-xs);
-  border-radius: var(--radius-sm);
+  padding: 4px;
+  border-radius: 4px;
   transition: all var(--transition-fast);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  margin-left: 4px;
 }
 
 .filter-button:hover {
   color: var(--accent-blue);
   background: rgba(59, 130, 246, 0.1);
-  transform: scale(1.1);
 }
 
 .search-results-info {
-  margin-top: var(--space-sm);
-  padding: var(--space-sm) var(--space-md);
-  background: rgba(255, 255, 255, 0.8);
-  border-radius: var(--radius-lg);
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 6px;
   border: 1px solid var(--gray-200);
   backdrop-filter: blur(10px);
-  animation: slideDown 0.3s ease-out;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  animation: slideDown 0.2s ease-out;
 }
 
 @keyframes slideDown {
@@ -206,4 +216,73 @@
     left: var(--space-sm);
     min-width: auto;
   }
+}
+
+/* Night Mode Styles for History Chat Search Bar */
+.night-mode .search-input-wrapper {
+  background: rgba(31, 41, 55, 0.9);
+  border-color: rgba(75, 85, 99, 0.5);
+}
+
+.night-mode .search-input-wrapper:hover {
+  background: rgba(31, 41, 55, 1);
+  border-color: rgba(107, 114, 128, 0.7);
+}
+
+.night-mode .search-input-wrapper.focused {
+  background: rgba(31, 41, 55, 1);
+  border-color: var(--gray-600);
+  box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.2), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.night-mode .search-input {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.night-mode .search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.night-mode .search-icon {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.night-mode .search-input-wrapper.focused .search-icon {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.night-mode .clear-button {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.night-mode .clear-button:hover {
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.night-mode .filter-button {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.night-mode .filter-button:hover {
+  color: var(--accent-blue);
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.night-mode .search-results-info {
+  background: rgba(31, 41, 55, 0.95);
+  border-color: rgba(75, 85, 99, 0.5);
+}
+
+.night-mode .filter-dropdown {
+  background: rgba(31, 41, 55, 0.95);
+  border-color: rgba(75, 85, 99, 0.5);
+}
+
+.night-mode .filter-option:hover {
+  background: rgba(55, 65, 81, 0.8);
+}
+
+.night-mode .filter-option label {
+  color: rgba(255, 255, 255, 0.9);
 }

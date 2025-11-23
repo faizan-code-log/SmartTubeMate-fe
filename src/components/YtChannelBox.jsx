@@ -12,7 +12,14 @@ import { cn } from "@/lib/utils";
 import { setSelectedChannel } from "../reducer/selectedChannelSlice";
 
 
-const API_BASE_URL = import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000';
+// Dynamically determine API base URL based on current hostname
+const getApiBaseUrl = () => {
+    const hostname = window.location.hostname;
+    const apiPort = import.meta.env?.VITE_API_PORT || '8000';
+    return `http://${hostname}:${apiPort}`;
+};
+
+const API_BASE_URL = getApiBaseUrl();
 
 const buildImageUrl = (src) => {
     if (!src) return null;
@@ -30,7 +37,7 @@ const buildImageUrl = (src) => {
     return `${API_BASE_URL}/${sanitizedPath}`;
 };
 
-const YtChannelBox = forwardRef(({imgSrc, channelId, chnlName, onChannelSelect}, ref) => {
+const YtChannelBox = forwardRef(({imgSrc, channelId, chnlName, onChannelSelect, onMobileChannelSelect}, ref) => {
     const dispatch = useDispatch();
     const [channelUpdating, setChannelUpdating] = useState(false);
     const selectedChannel = useSelector((state) => state.selectedChannel.channelId);
@@ -191,6 +198,12 @@ const YtChannelBox = forwardRef(({imgSrc, channelId, chnlName, onChannelSelect},
             onChannelSelect(channelId);
         }
         
+        // On mobile, open chat sidebar when channel is selected
+        const isMobile = window.innerWidth <= 767;
+        if (isMobile && onMobileChannelSelect) {
+            onMobileChannelSelect();
+        }
+        
         // Clear previous conversation and reset chat selection
         dispatch(clearConversation());
         dispatch(setSelectedChat(null));
@@ -307,10 +320,10 @@ const YtChannelBox = forwardRef(({imgSrc, channelId, chnlName, onChannelSelect},
                     e.stopPropagation(); // Prevent triggering parent's onClick
                     updateChannelData();
                 }}
-                className="absolute -top-2 -right-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hidden group-hover:flex items-center justify-center w-6 h-6 border-2 border-white hover:from-blue-600 hover:to-purple-700 transform hover:scale-110"
+                className="channel-sync-button"
                 aria-label="Reload Channel"
             >
-                <RefreshCw size={12} className="text-white animate-spin" style={{animationDuration: channelUpdating ? '1s' : '0s'}} />
+                <RefreshCw size={12} className="sync-icon" style={{animationDuration: channelUpdating ? '1s' : '0s'}} />
             </button>
         </div>
     );

@@ -2,41 +2,122 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 2px solid #f2f2f2; /*#ddd;*/
-    /* border-right: 1px solid #f2f2f2; */
-    /* padding: 5px 7px;
-    border-radius: 10px;
-    /*margin-bottom: 10px;*/
-    /* width: 270px;
-    height: 35px; */ 
-    margin: 5px 10px 5px 10px;
-    justify-content: center;
-    align-items: center;
-    border-radius: 10px;
-    border-color: rgb(208, 200, 172);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    margin: 6px 12px;
+    padding: 0;
+    background: rgba(248, 250, 252, 0.8);
+    backdrop-filter: blur(10px);
     font-size: 14px;
-    transition: all 0.3s ease-in-out;
-  }
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    width: calc(100% - 24px);
+    box-sizing: border-box;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    min-height: 44px;
+}
 
-  .history-chat-box:hover, .hover-effect{
-    /* border-color: #f96d00; */
-    background-color: var(--lighter-primary);
-    box-shadow: 0 1px 8px var(--dark-primary);
-  }
-  
-  .history-text {
+.history-chat-box:hover {
+    background: rgba(249, 250, 251, 0.95);
+    border-color: var(--gray-800);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+.history-chat-box.hover-effect {
+    background: rgba(255, 255, 255, 0.98);
+    border-color: var(--gray-800);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12), 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+.history-text {
     font-family: var(--font-primary);
-    padding: 10px;
+    padding: 10px 16px;
     flex-grow: 1;
     font-size: 14px;
-    width: 220px;
-  }
-  
-  .bin-image {
-    padding: 5px;
-    padding-right: 8px;
-    width: 25px; 
-    height: 25px; 
+    font-weight: 400;
+    color: var(--gray-700);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.4;
+    transition: color 0.2s ease, font-weight 0.2s ease;
+}
+
+.history-chat-box:hover .history-text {
+    color: var(--gray-900);
+}
+
+.history-chat-box.hover-effect .history-text {
+    color: var(--gray-900);
+    font-weight: 500;
+}
+
+.bin-image {
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    margin-right: 4px;
     cursor: pointer;
-  }
+    opacity: 0.5;
+    transition: all 0.2s ease;
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-500);
+}
+
+.history-chat-box:hover .bin-image {
+    opacity: 0.8;
+    color: var(--gray-600);
+}
+
+.bin-image:hover {
+    opacity: 1;
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    transform: scale(1.1);
+}
+
+.history-chat-box.hover-effect .bin-image {
+    opacity: 0.8;
+    color: var(--gray-600);
+}
+
+/* Night Mode Styles for History Chat Box */
+.night-mode .history-chat-box {
+    background: rgba(31, 41, 55, 0.8);
+    border-color: rgba(75, 85, 99, 0.5);
+}
+
+.night-mode .history-chat-box:hover {
+    background: rgba(55, 65, 81, 0.9);
+    border-color: var(--gray-600);
+}
+
+.night-mode .history-chat-box.hover-effect {
+    background: rgba(55, 65, 81, 0.95);
+    border-color: var(--gray-600);
+}
+
+.night-mode .history-text {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.night-mode .history-chat-box:hover .history-text,
+.night-mode .history-chat-box.hover-effect .history-text {
+    color: white;
+}
+
+.night-mode .bin-image {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.night-mode .history-chat-box:hover .bin-image,
+.night-mode .history-chat-box.hover-effect .bin-image {
+    color: rgba(255, 255, 255, 0.7);
+}
   

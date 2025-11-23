@@ -204,8 +204,7 @@
 
 import React, { useState } from 'react';
 import './css/ChatLayout.css';
-import newsIcon from '../assets/news-icon.svg';
-import submitIcon from '../assets/upload-icon.svg';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { useSelector, useDispatch } from 'react-redux';
 import { addNewMessageToConversation, addCharacterToMessage } from '../reducer/currentChatConversationSlice';
 import ApiManager from '../ApiManager/ApiManager';
@@ -285,17 +284,17 @@ const QueryBox = ({ setShowHeader }) => {
 
     return (
         <div className="query-box">
-            <img src={newsIcon} alt="newsIcon" className="news-icon" />
+            <Sparkles size={24} className="news-icon" />
             <form onSubmit={submitQuery} className="query-form">
                 <input
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Message News Chatbot..."
+                    placeholder="Ask.."
                     className="query-input"
                 />
                 <button type="submit" className="submit-button">
-                    <img src={submitIcon} alt="submit button" className="submit-icon" />
+                    <ArrowRight size={20} className="submit-icon" />
                 </button>
             </form>
             {/*<div className="metadata">

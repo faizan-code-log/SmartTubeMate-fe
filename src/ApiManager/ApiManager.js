@@ -2,7 +2,20 @@ import { toast } from "react-toastify"
 import ENDPOINTS from "./EndPoints";
 import ApiMethods from "./ApiMethods";
 
-const BASE_URL = 'http://localhost:8000';
+// Dynamically determine API base URL based on current hostname
+// This allows the app to work when accessed via network IP (e.g., from mobile)
+const getBaseUrl = () => {
+    // In development, use the current hostname (works for both localhost and network IP)
+    // In production, you might want to use an environment variable
+    const hostname = window.location.hostname;
+    const apiPort = import.meta.env.VITE_API_PORT || '8000';
+    
+    // If accessing via localhost, use localhost for API
+    // If accessing via IP (192.168.x.x), use the same IP for API
+    return `http://${hostname}:${apiPort}`;
+};
+
+const BASE_URL = getBaseUrl();
 
 class ApiManager{
     static addChannel = async (channelUrl) => {
